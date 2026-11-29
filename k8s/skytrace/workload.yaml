@@ -29,7 +29,7 @@ spec:
             capabilities:
               drop:
                 - NET_RAW
-          image: ghcr.io/alyraffauf/skytrace:latest@sha256:bf3cb731155a959580de3768fdab617762717f920f53ffbf6e3d8fc4987dd34a
+          image: ghcr.io/alyraffauf/skytrace:latest@sha256:5495febf9b30b16a9ff9d7eda1f7adf62d20d1fc89fce76720663c5473ebb3c0
           env:
             - name: SKYTRACE_IGNORE_NO_UNAUTHENTICATED
               value: "true"
