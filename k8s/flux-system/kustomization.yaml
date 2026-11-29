@@ -12,7 +12,6 @@ resources:
   - gotk-components.yaml
   - gotk-sync.yaml
   - happyview.yaml
-  - hydrant.yaml
   - ingress.yaml
   - immich.yaml
   - intel-gpu-plugin.yaml

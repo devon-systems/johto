@@ -481,24 +481,6 @@
         "type": "github"
       }
     },
-    "hydrant": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795880087,
-        "narHash": "sha256-J4zqWAOun6Emzb/Gh/LsU6BHCzrp0qPx4OhB/hWzNMc=",
-        "ref": "main",
-        "rev": "f6b1e9abab1d98c4779d53c7a8d8f548bec13ab0",
-        "revCount": 929,
-        "type": "git",
-        "url": "https://tangled.org/ptr.pet/hydrant"
-      },
-      "original": {
-        "ref": "main",
-        "rev": "f6b1e9abab1d98c4779d53c7a8d8f548bec13ab0",
-        "type": "git",
-        "url": "https://tangled.org/ptr.pet/hydrant"
-      }
-    },
     "import-tree": {
       "locked": {
         "lastModified": 1788467110,
@@ -921,7 +903,6 @@
         "disko": "disko",
         "dvnpkgs": "dvnpkgs",
         "flake-parts": "flake-parts_5",
-        "hydrant": "hydrant",
         "import-tree": "import-tree_2",
         "lanzaboote": "lanzaboote",
         "nixpkgs": "nixpkgs_6",

@@ -10,7 +10,6 @@ resources:
   - cnpg-system.yaml
   - forgejo.yaml
   - happyview.yaml
-  - hydrant.yaml
   - identity.yaml
   - immich.yaml
   - jellyfin.yaml

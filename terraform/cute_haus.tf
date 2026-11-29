@@ -3,7 +3,6 @@ locals {
     "appview.cute.haus"    = true
     "collabora.cute.haus"  = false
     "cute.haus"            = true
-    "hydrant.cute.haus"    = true
     "id.cute.haus"         = true
     "immich.cute.haus"     = false
     "labelview.cute.haus"  = true
