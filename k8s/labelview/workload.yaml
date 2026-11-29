@@ -71,7 +71,7 @@ spec:
             - name: LABELVIEW_RECORD_WORKERS
               value: "16"
             - name: LABELVIEW_SQLITE_CACHE_MB
-              value: "512"
+              value: "256"
             - name: LABELVIEW_STORE_RAW_CBOR
               value: "false"
           ports:
@@ -83,7 +83,7 @@ spec:
               memory: 1Gi
             limits:
               cpu: "2"
-              memory: 2Gi
+              memory: 4Gi
           startupProbe:
             httpGet:
               path: /healthz
