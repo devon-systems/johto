@@ -46,7 +46,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: labelview
-          image: ghcr.io/alyraffauf/labelview:latest@sha256:9db29d8ea8cbe2982b2c50542542fd4f2fd20c2bbf780403f124436dc4427795
+          image: ghcr.io/alyraffauf/labelview:latest@sha256:0336405c1e6a418e90e4adbe3b4492b549b998b85070074a9433d566c14f7d6b
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -60,7 +60,7 @@ spec:
               value: /data/labelview.db
             - name: LABELVIEW_SLINGSHOT_URL
               value: https://slingshot.aly.town
-            - name: LABELVIEW_POST_RESOLVER
+            - name: LABELVIEW_RECORD_RESOLVER
               value: https://slingshot.aly.town
             - name: LABELVIEW_BACKFILL_WORKERS
               value: "24"
@@ -68,7 +68,7 @@ spec:
               value: "15s"
             - name: LABELVIEW_BACKFILL_REVISIT
               value: "30m"
-            - name: LABELVIEW_POST_WORKERS
+            - name: LABELVIEW_RECORD_WORKERS
               value: "16"
             - name: LABELVIEW_SQLITE_CACHE_MB
               value: "512"
