@@ -6,6 +6,7 @@ locals {
     "hydrant.cute.haus"    = true
     "id.cute.haus"         = true
     "immich.cute.haus"     = false
+    "labelview.cute.haus"  = true
     "linkwarden.cute.haus" = true
     "kuma.cute.haus"       = true
     "nextcloud.cute.haus"  = false

@@ -11,4 +11,5 @@ resources:
   - pocket-id.yaml
   - happyview.yaml
   - hydrant.yaml
+  - labelview.yaml
   - linkwarden.yaml

@@ -1,0 +1,35 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: labelview-cute-haus
+  namespace: labelview
+spec:
+  dnsNames:
+    - labelview.cute.haus
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt
+  secretName: labelview-cute-haus-tls
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: labelview
+  namespace: labelview
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: labelview.cute.haus
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: labelview
+                port:
+                  name: http
+  tls:
+    - hosts:
+        - labelview.cute.haus
+      secretName: labelview-cute-haus-tls

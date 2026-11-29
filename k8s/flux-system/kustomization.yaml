@@ -17,6 +17,7 @@ resources:
   - immich.yaml
   - intel-gpu-plugin.yaml
   - jellyfin.yaml
+  - labelview.yaml
   - letsencrypt.yaml
   - arr.yaml
   - nextcloud.yaml
