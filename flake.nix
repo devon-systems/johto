@@ -6,7 +6,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     # Match the Hydrant revision pinned by Tangled core for Bobbin.
     hydrant = {
-      url = "git+https://tangled.org/ptr.pet/hydrant?ref=main&rev=f04c49e0ce35e6f375c1c1e2c79d6e9ee63b32c2";
+      url = "git+https://tangled.org/ptr.pet/hydrant?ref=main&rev=f6b1e9abab1d98c4779d53c7a8d8f548bec13ab0";
       flake = false;
     };
     import-tree.url = "github:denful/import-tree";
