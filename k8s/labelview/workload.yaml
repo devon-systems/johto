@@ -46,7 +46,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: labelview
-          image: ghcr.io/alyraffauf/labelview:latest@sha256:f62bea90e2ad1a6edb371a9569a3512d7132bcbcf9c71cae22a536c6664ba861
+          image: ghcr.io/alyraffauf/labelview:latest@sha256:d7aae59eda564676f2bf896878425358158821f4c156c01ef6a6ab8bb151db19
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -74,6 +74,8 @@ spec:
               value: "16"
             - name: LABELVIEW_SQLITE_CACHE_MB
               value: "256"
+            - name: LABELVIEW_SQLITE_READ_CONNS
+              value: "12"
             - name: LABELVIEW_STORE_RAW_CBOR
               value: "false"
             - name: LABELVIEW_STORE_SIGNATURES
