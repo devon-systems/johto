@@ -29,10 +29,7 @@ spec:
             capabilities:
               drop:
                 - NET_RAW
-          image: ghcr.io/alyraffauf/skytrace:latest@sha256:29f59543321a9362e86d1e2ed0fc3bb3fb25426bae3260b64c937dd998fbd3f4
-          env:
-            - name: SKYTRACE_IGNORE_NO_UNAUTHENTICATED
-              value: "true"
+          image: ghcr.io/alyraffauf/skytrace:latest@sha256:faa79a77560185e28e1734ec84280d3c32156c80f704b83a4637439f56a51003
           ports:
             - name: http
               containerPort: 80
