@@ -47,7 +47,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: labelview
-          image: ghcr.io/alyraffauf/labelview:latest@sha256:185de1d217c758806845e74dd5096426d336991aa0063f6a173ab562eac01ce3
+          image: ghcr.io/alyraffauf/labelview:latest@sha256:f9a8ea2d751b32382efda8e4af68bae20d3e1a49762e332c9b544473f396ce51
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
