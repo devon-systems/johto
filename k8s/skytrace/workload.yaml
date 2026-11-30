@@ -29,7 +29,7 @@ spec:
             capabilities:
               drop:
                 - NET_RAW
-          image: ghcr.io/alyraffauf/skytrace:latest@sha256:f2de571728ad9e2ded50982a2dc1b28300266abd3f83b6a9458cd78620f54c94
+          image: ghcr.io/alyraffauf/skytrace:latest@sha256:f164e678799cd38dfea876486757467bdd1748a0d28245a403f981ff3a431280
           ports:
             - name: http
               containerPort: 80
