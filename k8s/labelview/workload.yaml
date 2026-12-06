@@ -47,7 +47,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: labelview
-          image: ghcr.io/alyraffauf/labelview:latest@sha256:7c1ec29e7eb742048a332d9a5cba10395c36cd49a8c5c665a47dc33a02a7cf5e
+          image: ghcr.io/alyraffauf/labelview:latest@sha256:d094a20d29d023afcd7b8df7c1b8716b8024fb03cd06c23cfec370145d3b80f3
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -61,6 +61,8 @@ spec:
               value: ":8080"
             - name: LABELVIEW_DB
               value: /data/labelview.db
+            - name: LABELVIEW_JETSTREAM_URL
+              value: wss://jetstream1.us-east.bsky.network/subscribe
             - name: LABELVIEW_SLINGSHOT_URL
               value: https://slingshot.aly.town
             - name: LABELVIEW_RECORD_RESOLVER
