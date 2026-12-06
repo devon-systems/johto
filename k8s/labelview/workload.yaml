@@ -21,7 +21,7 @@ metadata:
     app.kubernetes.io/name: labelview
 spec:
   replicas: 1
-  progressDeadlineSeconds: 1800
+  progressDeadlineSeconds: 5400
   strategy:
     type: Recreate
   selector:
@@ -47,7 +47,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: labelview
-          image: ghcr.io/alyraffauf/labelview:latest@sha256:3ee3df0445301fb6742e09a4afa9c7b1975cad2da0bd6289c2a74593e9a5c531
+          image: ghcr.io/alyraffauf/labelview:latest@sha256:3b415010f700ab62e938daed4316f341e5e7f44d1d94c1ddbafbc9473ec2df0e
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -102,7 +102,7 @@ spec:
               path: /healthz
               port: http
             periodSeconds: 5
-            failureThreshold: 720
+            failureThreshold: 1080
           readinessProbe:
             httpGet:
               path: /healthz
