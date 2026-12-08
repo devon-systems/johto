@@ -39,7 +39,7 @@ spec:
             capabilities:
               drop:
                 - NET_RAW
-          image: ghcr.io/tautulli/tautulli@sha256:e2f9410116ffd6667c32875ba2f3038aa0a6acb6c4f64403f535ae435eeaab2a
+          image: ghcr.io/tautulli/tautulli@sha256:71a5a49191817b7704029d1ffe3daac1195c556c989dc2c6e62373d88a80c10e
           env:
             - name: PGID
               value: "100"
