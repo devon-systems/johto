@@ -1,7 +1,8 @@
 _: {
-  perSystem = {
+  perSystem = {pkgs, ...}: {
     treefmt.config = {
       programs = {
+        actionlint.enable = pkgs.stdenv.hostPlatform.isLinux;
         alejandra.enable = true;
         deadnix.enable = true;
         prettier.enable = true;
@@ -11,9 +12,17 @@ _: {
           indent_size = 2;
         };
         statix.enable = true;
+        yamllint = {
+          enable = true;
+          settings.rules = {
+            anchors = {forbid-undeclared-aliases = true;};
+            key-duplicates = "enable";
+          };
+        };
         terraform.enable = true;
       };
 
+      settings.formatter.yamllint.excludes = ["k8s/charts/*/templates/**"];
       settings.excludes = [
         "secrets/**"
         "k8s/flux-system/gotk-components.yaml"
