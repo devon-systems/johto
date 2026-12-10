@@ -34,7 +34,7 @@ spec:
             capabilities:
               drop:
                 - NET_RAW
-          image: ghcr.io/getalby/hub:v1.24.9@sha256:a87f4d840861651f1287dee1c0e0bdfd65dee72193019dfad35e4322a78ca49a
+          image: ghcr.io/getalby/hub:v1.24.10@sha256:52b575fd16581972d6a693d9c97a0611896f51b515262c80a476744da9a99743
           env:
             - name: WORK_DIR
               value: /data/albyhub
