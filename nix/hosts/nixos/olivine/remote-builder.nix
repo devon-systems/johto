@@ -5,7 +5,7 @@ _: {
     ...
   }: {
     sops.secrets.nix-remote-builder-private = {
-      sopsFile = self + "/secrets/nix-remote-builder.yaml";
+      sopsFile = self.lib.repoFile "secrets/nix-remote-builder.yaml";
       key = "private";
       mode = "0400";
     };
