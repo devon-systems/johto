@@ -193,7 +193,7 @@ spec:
             capabilities:
               drop:
                 - NET_RAW
-          image: docker.io/library/nextcloud:35-apache@sha256:8b59ac6b521409e84ae084429f1cc9e4b381aa39d836ac38f7a03e9fb913fd9f
+          image: docker.io/library/nextcloud:35-apache@sha256:5431512180199cf20f008e51f364399d277f532ccbf1c61dec6ea4f98959d378
           envFrom:
             - secretRef:
                 name: nextcloud-env
@@ -266,7 +266,7 @@ spec:
               subPath: apache.conf
               readOnly: true
         - name: cron
-          image: docker.io/library/nextcloud:35-apache@sha256:8b59ac6b521409e84ae084429f1cc9e4b381aa39d836ac38f7a03e9fb913fd9f
+          image: docker.io/library/nextcloud:35-apache@sha256:5431512180199cf20f008e51f364399d277f532ccbf1c61dec6ea4f98959d378
           command: [/bin/sh, -ec]
           args:
             [
