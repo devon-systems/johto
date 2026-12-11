@@ -10,21 +10,21 @@ _: {
   in {
     sops.secrets = {
       garage-nextcloud-access-key = {
-        sopsFile = self + "/secrets/garage.yaml";
+        sopsFile = self.lib.repoFile "secrets/garage.yaml";
         key = "nextcloud_access_key";
         owner = "garage";
         group = "garage";
       };
 
       garage-nextcloud-secret-key = {
-        sopsFile = self + "/secrets/garage.yaml";
+        sopsFile = self.lib.repoFile "secrets/garage.yaml";
         key = "nextcloud_secret_key";
         owner = "garage";
         group = "garage";
       };
 
       garage-rpc-secret = {
-        sopsFile = self + "/secrets/garage.yaml";
+        sopsFile = self.lib.repoFile "secrets/garage.yaml";
         key = "rpc_secret";
         owner = "garage";
         group = "garage";

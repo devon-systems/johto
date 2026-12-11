@@ -68,7 +68,7 @@ _: {
       // lib.optionalAttrs (node ? endpoint) {inherit (node) endpoint;};
   in {
     sops.secrets.wireguard-johto-private = {
-      sopsFile = self + "/secrets/wireguard-johto.yaml";
+      sopsFile = self.lib.repoFile "secrets/wireguard-johto.yaml";
       key = hostName;
       mode = "0400";
       restartUnits = ["wireguard-johto.service"];
