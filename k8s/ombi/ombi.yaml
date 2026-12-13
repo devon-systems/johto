@@ -30,7 +30,7 @@ spec:
             capabilities:
               drop:
                 - NET_RAW
-          image: lscr.io/linuxserver/ombi:latest@sha256:4d4777739e51fff9ee6f8902380d962c68b5618320e04428482339be871de7ab
+          image: lscr.io/linuxserver/ombi:latest@sha256:b779b2a5593bc3a79f51aa5a25bcb7b88cc321cf3d6189167b6e47a915ae1ddc
           command:
             - sh
             - -c
@@ -48,7 +48,7 @@ spec:
             capabilities:
               drop:
                 - NET_RAW
-          image: lscr.io/linuxserver/ombi:latest@sha256:4d4777739e51fff9ee6f8902380d962c68b5618320e04428482339be871de7ab
+          image: lscr.io/linuxserver/ombi:latest@sha256:b779b2a5593bc3a79f51aa5a25bcb7b88cc321cf3d6189167b6e47a915ae1ddc
           env:
             - name: PUID
               value: "1000"
