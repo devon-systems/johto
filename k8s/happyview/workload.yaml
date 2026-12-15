@@ -27,7 +27,7 @@ spec:
             capabilities:
               drop:
                 - NET_RAW
-          image: ghcr.io/gamesgamesgamesgamesgames/happyview:2.17.14@sha256:ff9292c502a1611d86e3ac4d22ca39c06e5c76939e9a617a7e3de0601e85105b
+          image: ghcr.io/gamesgamesgamesgamesgames/happyview:2.17.15@sha256:333faed975b03e95d2aac08c45b9153d6d668c8b359f381eaa78ca97b12dc9f2
           envFrom:
             - secretRef:
                 name: happyview-env
