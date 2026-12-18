@@ -129,7 +129,7 @@ spec:
             capabilities:
               drop:
                 - NET_RAW
-          image: ghcr.io/immich-app/immich-machine-learning:v3.4.1-openvino@sha256:7e4cf37c46c0dd48d240d5b972296b9baa94b48358f068156f219dbaf0d2a843
+          image: ghcr.io/immich-app/immich-machine-learning:v3.4.3-openvino@sha256:fda2cd784de031f986c23276e683a777a2f374a02d36f651baec9304ec26a63a
           env:
             - { name: MACHINE_LEARNING_CACHE_FOLDER, value: /cache }
             - {
@@ -199,7 +199,7 @@ spec:
             capabilities:
               drop:
                 - NET_RAW
-          image: ghcr.io/immich-app/immich-server:v3.4.2@sha256:fc880c1bf665b4aab1e74c15e56ab871225989cd546536e6b77e771869af06bd
+          image: ghcr.io/immich-app/immich-server:v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440
           env:
             - { name: DB_DATABASE_NAME, value: immich }
             - { name: DB_HOSTNAME, value: postgres }
