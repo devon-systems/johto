@@ -13,6 +13,7 @@
       locale
       timezone
       systemd
+      oomd
       swap
       zram
       btrfsScrub
@@ -20,6 +21,7 @@
       fwupd
       networkmanager
       firewall
+      audit
       tailscale
       wireguardJohto
     ];
@@ -43,10 +45,11 @@
 
     monitoring = with self.nixosModules; [
       journald
-      audit
       alloy
+      auditLogs
       observabilityCanary
       prometheusNode
+      wireguardJohtoMetrics
     ];
   };
 }

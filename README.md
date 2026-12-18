@@ -41,9 +41,12 @@ docs/                 Service operations
 live in `k8s/secrets/`.
 
 Each shared feature has a named export. For example,
-[`fish.nix`](nix/modules/fish.nix) exports `nixosModules.fish`. Use a feature
-directory when a module needs extra files. Select features in the host's
-`default.nix` or add them to a shared list in [`features.nix`](nix/hosts/features.nix).
+[`smartctl.nix`](nix/modules/smartctl.nix) exports `nixosModules.smartctl`.
+Only [Goldenrod](nix/hosts/nixos/goldenrod/default.nix) selects it. Both
+hosts select common features through [`features.nix`](nix/hosts/features.nix).
+Use a feature directory for extra files, as in
+[`wireguard-johto/`](nix/modules/wireguard-johto/), where the tunnel and
+metrics modules share a peer list.
 
 ## Development
 

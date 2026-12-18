@@ -20,6 +20,10 @@
       ]
       ++ features.admin
       ++ [
+        self.nixosModules.tuned
+        self.nixosModules.smartd
+        self.nixosModules.smartctl
+        self.nixosModules.filesystemMetrics
         self.nixosModules.goldenrod
         self.nixosModules.k3s
         self.nixosModules.lanzaboote

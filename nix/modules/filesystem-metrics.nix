@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.nixosModules.goldenrod = {pkgs, ...}: {
+  flake.nixosModules.filesystemMetrics = {pkgs, ...}: {
     systemd.services.johto-scrub-metrics = {
       description = "Publish Btrfs device errors and completed scrub results";
       after = ["systemd-tmpfiles-setup.service"];

@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.goldenrod = {
+  flake.nixosModules.tuned = {
     services.tuned.enable = true;
   };
 }
