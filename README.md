@@ -28,7 +28,8 @@ manages Cloudflare DNS separately.
 ```text
 nix/
 ├── hosts/nixos/       Host configuration and hardware state
-└── modules/           Host defaults and shared features
+├── hosts/features.nix Shared lists of NixOS modules
+└── modules/           One module per feature
 k8s/                  Flux and application manifests
 secrets/              SOPS-encrypted host secrets
 keys/                 Public SOPS recipients
@@ -36,8 +37,13 @@ terraform/            OpenTofu configuration for Cloudflare DNS
 docs/                 Service operations
 ```
 
-`flake.nix` exposes the `olivine` and `goldenrod` NixOS configurations.
-Kubernetes secrets live in `k8s/secrets/`.
+`flake.nix` recursively imports the Nix files under `nix/`. Kubernetes secrets
+live in `k8s/secrets/`.
+
+Each shared feature has a named export. For example,
+[`fish.nix`](nix/modules/fish.nix) exports `nixosModules.fish`. Use a feature
+directory when a module needs extra files. Select features in the host's
+`default.nix` or add them to a shared list in [`features.nix`](nix/hosts/features.nix).
 
 ## Development
 
