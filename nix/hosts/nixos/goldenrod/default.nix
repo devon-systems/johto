@@ -1,38 +1,39 @@
 {
+  features,
   inputs,
   self,
   ...
 }: {
-  config = {
-    flake.nixosConfigurations.goldenrod = inputs.nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
+  flake.nixosModules.goldenrod = {
+    networking.hostName = "goldenrod";
+    system.stateVersion = "26.05";
+  };
 
-      modules = [
-        inputs.determinate.nixosModules.default
-        inputs.disko.nixosModules.disko
-        inputs.sops-nix.nixosModules.sops
-        self.nixosModules.alloy
-        self.nixosModules.aly
+  flake.nixosConfigurations.goldenrod = inputs.nixpkgs.lib.nixosSystem {
+    system = "x86_64-linux";
+    specialArgs = {inherit self;};
+    modules =
+      features.nixos
+      ++ [
         self.nixosModules.b2media
-        self.nixosModules.backups
         self.nixosModules.autoUpgrade
-        self.nixosModules.comin
-        self.nixosModules.default
+      ]
+      ++ features.admin
+      ++ [
+        self.nixosModules.tuned
+        self.nixosModules.smartd
+        self.nixosModules.smartctl
+        self.nixosModules.filesystemMetrics
         self.nixosModules.goldenrod
         self.nixosModules.k3s
         self.nixosModules.lanzaboote
-        self.nixosModules.prometheusNode
-        self.nixosModules.tailscale
-        self.nixosModules.wireguardJohto
-      ];
+      ]
+      ++ features.monitoring;
+  };
 
-      specialArgs = {inherit self;};
-    };
-
-    blzrd.nodes.goldenrod = {
-      output = self.nixosConfigurations.goldenrod.config.system.build.toplevel;
-      type = "nixos";
-      user = "root";
-    };
+  blzrd.nodes.goldenrod = {
+    output = self.nixosConfigurations.goldenrod.config.system.build.toplevel;
+    type = "nixos";
+    user = "root";
   };
 }

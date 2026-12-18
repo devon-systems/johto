@@ -14,14 +14,6 @@ _: {
       };
     };
 
-    myNixOs.profile.b2media = {
-      cacheDir = "/mnt/Data/cache/rclone";
-      audioCacheSize = "50G";
-      audioReadAhead = "3G";
-      videoCacheSize = "300G";
-      videoReadAhead = "5G";
-    };
-
     systemd.tmpfiles.rules = [
       "d /mnt/Data/apps 0755 root root - -"
       "d /mnt/Data/apps/albyhub 0755 root root - -"
