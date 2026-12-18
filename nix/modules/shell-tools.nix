@@ -1,5 +1,10 @@
 _: {
-  flake.nixosModules.shellTools = {pkgs, ...}: {
+  flake.nixosModules.shellTools = {
+    config,
+    lib,
+    pkgs,
+    ...
+  }: {
     users.users.aly.packages = with pkgs; [
       age
       codex
@@ -7,7 +12,7 @@ _: {
       dust
       eza
       gh
-      htop
+      (lib.mkIf config.programs.htop.enable config.programs.htop.package)
       jq
       just
       lazygit
