@@ -30,11 +30,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797657656,
-        "narHash": "sha256-Ze/IpXOADHgSe2XGgCDKD2L0ZgLiu7nY1eiLUI/ED38=",
+        "lastModified": 1797660044,
+        "narHash": "sha256-oVvmdBKzKymXwAtsDEwR1iia3l5vQ1YZf+sWKk3GpeQ=",
         "owner": "alyraffauf",
         "repo": "blzrd",
-        "rev": "1266593bb63fd694af619e877a7dbe6e2bca0b95",
+        "rev": "64cd9569b3b74d915bf954fd8a42fd8f55e2c725",
         "type": "github"
       },
       "original": {
@@ -179,11 +179,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1797631378,
-        "narHash": "sha256-2bJWQCH0s+nHEVWpso1HUY0hM23S23PjOHPl2DnAa40=",
+        "lastModified": 1797658420,
+        "narHash": "sha256-f1vfd5L81h2kSHw7nZKTCstmZiOfmrDPTreIRGRrSjg=",
         "owner": "devon-systems",
         "repo": "dvnpkgs",
-        "rev": "caec3a9e4f84b2fc78067e6336ad131d588ec2b6",
+        "rev": "52b98a98762aeb7a50892e6cd7912c499345c202",
         "type": "github"
       },
       "original": {
