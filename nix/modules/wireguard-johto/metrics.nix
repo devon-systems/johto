@@ -14,7 +14,10 @@
     peer = peerNodes.${peerName};
     wireguardMetrics = inputs.dvnpkgs.packages.${pkgs.stdenv.hostPlatform.system}.wireguard-metrics;
   in {
-    imports = [self.nixosModules.wireguardJohto];
+    imports = [
+      self.nixosModules.prometheusNode
+      self.nixosModules.wireguardJohto
+    ];
 
     systemd.services.johto-wireguard-metrics = {
       description = "Publish WireGuard peer metrics";

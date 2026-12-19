@@ -1,5 +1,7 @@
 _: {
   flake.nixosModules.prometheusNode = {
+    key = "johto.nixosModules.prometheusNode";
+
     services.prometheus.exporters.node = {
       enable = true;
       enabledCollectors = ["systemd" "textfile"];

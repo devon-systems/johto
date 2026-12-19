@@ -1,5 +1,11 @@
-{inputs, ...}: {
+{
+  inputs,
+  self,
+  ...
+}: {
   flake.nixosModules.filesystemMetrics = {pkgs, ...}: {
+    imports = [self.nixosModules.prometheusNode];
+
     systemd.services.johto-scrub-metrics = {
       description = "Publish Btrfs device errors and completed scrub results";
       after = ["systemd-tmpfiles-setup.service"];

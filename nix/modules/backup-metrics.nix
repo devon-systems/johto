@@ -1,4 +1,8 @@
-{inputs, ...}: {
+{
+  inputs,
+  self,
+  ...
+}: {
   flake.nixosModules.backupMetrics = {
     config,
     lib,
@@ -10,6 +14,8 @@
     reporter = inputs.dvnpkgs.packages.${pkgs.stdenv.hostPlatform.system}.backup-metrics;
     command = "${lib.getExe reporter} --directory ${directory}";
   in {
+    imports = [self.nixosModules.prometheusNode];
+
     systemd.services = lib.mkMerge [
       (lib.mapAttrs' (job: _:
         lib.nameValuePair "restic-backups-${job}" {
@@ -32,7 +38,7 @@
           description = "Initialize backup inventory and recover interrupted results";
           wantedBy = ["multi-user.target"];
           after = ["systemd-tmpfiles-setup.service"];
-          before = ["alloy.service"] ++ map (job: "restic-backups-${job}.service") jobs;
+          before = ["prometheus-node-exporter.service"] ++ map (job: "restic-backups-${job}.service") jobs;
           serviceConfig = {
             Type = "oneshot";
             ExecStart = "${command} --seed ${lib.escapeShellArgs jobs}";

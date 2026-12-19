@@ -1,41 +1,40 @@
 {self, ...}: {
   flake.nixosModules.wifi = {config, ...}: {
-    imports = [self.nixosModules.sops];
+    imports = [
+      self.nixosModules.networkmanager
+      self.nixosModules.sops
+    ];
 
     sops.secrets.lilycove-dept-store-wifi = {
       key = "environment";
       sopsFile = self.lib.repoFile "secrets/wifi.yaml";
     };
 
-    networking.networkmanager = {
-      enable = true;
+    networking.networkmanager.ensureProfiles = {
+      environmentFiles = [config.sops.secrets.lilycove-dept-store-wifi.path];
 
-      ensureProfiles = {
-        environmentFiles = [config.sops.secrets.lilycove-dept-store-wifi.path];
+      profiles.LilycoveDeptStore = {
+        connection = {
+          id = "LilycoveDeptStore";
+          type = "wifi";
+        };
 
-        profiles.LilycoveDeptStore = {
-          connection = {
-            id = "LilycoveDeptStore";
-            type = "wifi";
-          };
+        ipv4.method = "auto";
 
-          ipv4.method = "auto";
+        ipv6 = {
+          addr-gen-mode = "default";
+          method = "auto";
+        };
 
-          ipv6 = {
-            addr-gen-mode = "default";
-            method = "auto";
-          };
+        wifi = {
+          mode = "infrastructure";
+          ssid = "LilycoveDeptStore";
+        };
 
-          wifi = {
-            mode = "infrastructure";
-            ssid = "LilycoveDeptStore";
-          };
-
-          wifi-security = {
-            auth-alg = "open";
-            key-mgmt = "wpa-psk";
-            psk = "$LilycoveDeptStorePSK";
-          };
+        wifi-security = {
+          auth-alg = "open";
+          key-mgmt = "wpa-psk";
+          psk = "$LilycoveDeptStorePSK";
         };
       };
     };

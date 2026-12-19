@@ -1,4 +1,4 @@
-_: {
+{self, ...}: {
   flake.nixosModules.alloy = {
     config,
     lib,
@@ -7,6 +7,7 @@ _: {
     lokiUrl = "http://olivine.johto:3030/loki/api/v1/push";
   in {
     key = "johto.nixosModules.alloy";
+    imports = [self.nixosModules.wireguardJohto];
 
     services.alloy = {
       enable = true;
