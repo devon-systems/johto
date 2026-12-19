@@ -1,5 +1,6 @@
 _: {
   flake.nixosModules.audit = {lib, ...}: {
+    key = "johto.nixosModules.audit";
     users.groups.audit = {};
     security.audit = {
       enable = true;

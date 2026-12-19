@@ -1,4 +1,4 @@
-_: {
+{self, ...}: {
   flake.nixosModules.wireguardJohtoMetrics = {
     config,
     lib,
@@ -42,6 +42,8 @@ _: {
       '';
     };
   in {
+    imports = [self.nixosModules.wireguardJohto];
+
     systemd.services.johto-wireguard-metrics = {
       description = "Publish WireGuard peer metrics";
       after = ["wireguard-johto.service" "systemd-tmpfiles-setup.service"];

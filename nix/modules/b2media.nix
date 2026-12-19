@@ -53,6 +53,8 @@
       Shows = mkB2Mount "Shows" "aly-shows" "video";
     };
   in {
+    imports = [self.nixosModules.sops];
+
     options.myNixOs.profile.b2media = {
       cacheDir = lib.mkOption {
         description = "Directory for rclone VFS cache.";

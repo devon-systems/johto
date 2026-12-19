@@ -19,6 +19,9 @@
       }
       // lib.optionalAttrs (node ? endpoint) {inherit (node) endpoint;};
   in {
+    key = "johto.nixosModules.wireguardJohto";
+    imports = [self.nixosModules.sops];
+
     sops.secrets.wireguard-johto-private = {
       sopsFile = self.lib.repoFile "secrets/wireguard-johto.yaml";
       key = hostName;

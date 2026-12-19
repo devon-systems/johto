@@ -1,5 +1,7 @@
 {self, ...}: {
   flake.nixosModules.wifi = {config, ...}: {
+    imports = [self.nixosModules.sops];
+
     sops.secrets.lilycove-dept-store-wifi = {
       key = "environment";
       sopsFile = self.lib.repoFile "secrets/wifi.yaml";

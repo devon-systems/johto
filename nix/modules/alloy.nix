@@ -6,6 +6,8 @@ _: {
   }: let
     lokiUrl = "http://olivine.johto:3030/loki/api/v1/push";
   in {
+    key = "johto.nixosModules.alloy";
+
     services.alloy = {
       enable = true;
       extraFlags = ["--storage.path=/var/lib/alloy/data-alloy" "--disable-reporting"];
