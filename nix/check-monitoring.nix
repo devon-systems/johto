@@ -19,23 +19,41 @@
       }) (lib.filterAttrs (name: file: file.enable && lib.hasPrefix "alloy/" name && lib.hasSuffix ".alloy" name) config.environment.etc)))
     alloyHosts;
   in {
-    checks = lib.optionalAttrs (lib.hasSuffix "-linux" system) {
-      prometheus-rules =
-        pkgs.runCommand "prometheus-rules" {
-          nativeBuildInputs = [pkgs.prometheus.cli];
-        } ''
-          promtool check rules ${lib.escapeShellArgs (map toString ruleFiles)}
-          touch "$out"
-        '';
+    checks =
+      {
+        immich-backup-check = let
+          source = lib.fileset.toSource {
+            root = ../.;
+            fileset = lib.fileset.unions [
+              ./hosts/nixos/goldenrod/_immich-backup-check.py
+              ../scripts/tests/test_immich_backup_check.py
+            ];
+          };
+        in
+          pkgs.runCommand "immich-backup-check-tests" {
+            nativeBuildInputs = [pkgs.python3];
+          } ''
+            python3 -m unittest discover -s ${source}/scripts/tests -p 'test_immich_backup_check.py' -v
+            touch "$out"
+          '';
+      }
+      // lib.optionalAttrs (lib.hasSuffix "-linux" system) {
+        prometheus-rules =
+          pkgs.runCommand "prometheus-rules" {
+            nativeBuildInputs = [pkgs.prometheus.cli];
+          } ''
+            promtool check rules ${lib.escapeShellArgs (map toString ruleFiles)}
+            touch "$out"
+          '';
 
-      alloy-config =
-        pkgs.runCommand "alloy-config" {
-          nativeBuildInputs = [pkgs.grafana-alloy];
-        } ''
-          ${lib.concatMapStringsSep "\n" (config: "alloy validate ${lib.escapeShellArg (toString config)}") alloyConfigs}
-          alloy validate ${self.lib.repoFile "k8s/alloy/config.alloy"}
-          touch "$out"
-        '';
-    };
+        alloy-config =
+          pkgs.runCommand "alloy-config" {
+            nativeBuildInputs = [pkgs.grafana-alloy];
+          } ''
+            ${lib.concatMapStringsSep "\n" (config: "alloy validate ${lib.escapeShellArg (toString config)}") alloyConfigs}
+            alloy validate ${self.lib.repoFile "k8s/alloy/config.alloy"}
+            touch "$out"
+          '';
+      };
   };
 }
