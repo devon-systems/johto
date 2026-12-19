@@ -28,6 +28,7 @@ _: {
     };
     systemd.services.auditd.serviceConfig = {
       Group = "audit";
+      # Upstream sets 0700; allow the audit group to read /var/log/audit.
       LogsDirectoryMode = lib.mkForce "0750";
     };
   };
