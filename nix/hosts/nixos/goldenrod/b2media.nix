@@ -1,6 +1,6 @@
 _: {
   flake.nixosModules.goldenrod = {
-    myNixOs.profile.b2media = {
+    johto.b2media = {
       cacheDir = "/mnt/Data/cache/rclone";
       audioCacheSize = "50G";
       audioReadAhead = "3G";

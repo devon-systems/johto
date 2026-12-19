@@ -5,7 +5,7 @@
     pkgs,
     ...
   }: let
-    cfg = config.myNixOs.profile.b2media;
+    cfg = config.johto.b2media;
 
     b2Options = [
       "allow_other"
@@ -56,7 +56,7 @@
     key = "johto.nixosModules.b2media";
     imports = [self.nixosModules.sops];
 
-    options.myNixOs.profile.b2media = {
+    options.johto.b2media = {
       cacheDir = lib.mkOption {
         description = "Directory for rclone VFS cache.";
         example = "/mnt/Data/cache/rclone";
