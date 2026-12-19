@@ -1,9 +1,8 @@
-_: {
+{self, ...}: {
   flake.nixosModules.goldenrod = {
     config,
     lib,
     pkgs,
-    self,
     ...
   }: let
     dataDirectory = "/mnt/Data/apps";

@@ -1,9 +1,8 @@
-_: {
+{self, ...}: {
   flake.nixosModules.wireguardJohto = {
     config,
     lib,
     pkgs,
-    self,
     ...
   }: let
     nodes = import ./_nodes.nix;

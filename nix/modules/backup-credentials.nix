@@ -1,5 +1,5 @@
-_: {
-  flake.nixosModules.backupCredentials = {self, ...}: {
+{self, ...}: {
+  flake.nixosModules.backupCredentials = {
     sops.secrets = {
       restic-password = {
         sopsFile = self.lib.repoFile "secrets/restic.yaml";

@@ -1,9 +1,8 @@
-_: {
+{self, ...}: {
   flake.nixosModules.b2media = {
     config,
     lib,
     pkgs,
-    self,
     ...
   }: let
     cfg = config.myNixOs.profile.b2media;

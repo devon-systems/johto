@@ -1,9 +1,8 @@
-_: {
+{self, ...}: {
   flake.nixosModules.aly = {
     config,
     lib,
     pkgs,
-    self,
     ...
   }: {
     nix.settings.trusted-users = lib.mkAfter ["aly"];

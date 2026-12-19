@@ -1,9 +1,5 @@
-_: {
-  flake.nixosModules.olivine = {
-    config,
-    self,
-    ...
-  }: {
+{self, ...}: {
+  flake.nixosModules.olivine = {config, ...}: {
     sops.secrets.nix-remote-builder-private = {
       sopsFile = self.lib.repoFile "secrets/nix-remote-builder.yaml";
       key = "private";

@@ -1,9 +1,5 @@
-_: {
-  flake.nixosModules.tailscale = {
-    config,
-    self,
-    ...
-  }: {
+{self, ...}: {
+  flake.nixosModules.tailscale = {config, ...}: {
     networking.firewall = {
       allowedUDPPorts = [config.services.tailscale.port];
       trustedInterfaces = [config.services.tailscale.interfaceName];
