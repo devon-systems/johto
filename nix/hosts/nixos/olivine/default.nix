@@ -32,11 +32,11 @@
       oomd
       swap
       zram
-      btrfsScrub
       fstrim
       fwupd
       networkmanager
-      firewall
+      resolved
+      httpIngress
       audit
       tailscale
       wireguardJohto

@@ -25,7 +25,7 @@
       fstrim
       fwupd
       networkmanager
-      firewall
+      resolved
       audit
       tailscale
       wireguardJohto

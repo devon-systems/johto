@@ -32,6 +32,10 @@
       extraNixosStubModules = name:
         lib.optional (name == "b2media") {
           johto.b2media.cacheDir = lib.mkDefault "/tmp/b2media-cache";
+        }
+        ++ lib.optional (name == "btrfsScrub") {
+          # Override baseNixosModules' ext4 stub so btrfsScrub's btrfs assertion passes in isolation.
+          fileSystems."/".fsType = lib.mkForce "btrfs";
         };
     };
   };
