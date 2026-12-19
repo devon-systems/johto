@@ -2,10 +2,18 @@
   description = "NixOS homelab with media services.";
 
   inputs = {
-    dvnpkgs.url = "github:devon-systems/dvnpkgs";
+    dvnpkgs = {
+      url = "github:devon-systems/dvnpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.import-tree.follows = "import-tree";
+      inputs.treefmt-nix.follows = "treefmt-nix";
+    };
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     import-tree.url = "github:denful/import-tree";
-    flake-parts.url = "github:hercules-ci/flake-parts";
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
 
     blzrd = {
       url = "github:alyraffauf/blzrd";
@@ -17,6 +25,7 @@
     comin = {
       url = "github:nlewo/comin";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
     determinate.url = "github:DeterminateSystems/determinate";
@@ -26,10 +35,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.2.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    lanzaboote.url = "github:nix-community/lanzaboote/v1.2.0";
 
     sops-nix = {
       url = "github:Mic92/sops-nix";
@@ -46,7 +52,7 @@
     accept-flake-config = true;
 
     extra-substituters = [
-      "https://install.determinate.systems"
+      "https://install.determinate.systems?priority=50"
       "https://alyraffauf.cachix.org"
       "https://nix-community.cachix.org"
     ];
@@ -67,13 +73,11 @@
       aarch64-darwin = import nixpkgs {
         system = "aarch64-darwin";
         config.allowUnfree = true;
-        overlays = [inputs.self.overlays.default];
       };
 
       x86_64-linux = import nixpkgs {
         system = "x86_64-linux";
         config.allowUnfree = true;
-        overlays = [inputs.self.overlays.default];
       };
     };
   in
