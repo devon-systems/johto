@@ -28,7 +28,6 @@ manages Cloudflare DNS separately.
 ```text
 nix/
 ├── hosts/nixos/       Host configuration and hardware state
-├── hosts/features.nix Shared lists of NixOS modules
 └── modules/           One module per feature
 k8s/                  Flux and application manifests
 secrets/              SOPS-encrypted host secrets
@@ -42,12 +41,11 @@ live in `k8s/secrets/`.
 
 Each shared feature has a named export. For example,
 [`smartctl.nix`](nix/modules/smartctl.nix) exports `nixosModules.smartctl`.
-Only [Goldenrod](nix/hosts/nixos/goldenrod/default.nix) selects it. Both
-hosts select common features through [`features.nix`](nix/hosts/features.nix).
-Use a feature directory for extra files, as in
-[`wireguard-johto/`](nix/modules/wireguard-johto/), where the tunnel and
-metrics modules share a peer list. See [`STYLE.md`](STYLE.md) for architecture
-and module conventions.
+Only [Goldenrod](nix/hosts/nixos/goldenrod/default.nix) selects it. Each host
+lists its features in its `default.nix`. Use a feature directory for extra
+files, as in [`wireguard-johto/`](nix/modules/wireguard-johto/), where the
+tunnel and metrics modules share a peer list. See [`STYLE.md`](STYLE.md) for
+architecture and module conventions.
 
 ## Development
 
