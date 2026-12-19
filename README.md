@@ -46,7 +46,8 @@ Only [Goldenrod](nix/hosts/nixos/goldenrod/default.nix) selects it. Both
 hosts select common features through [`features.nix`](nix/hosts/features.nix).
 Use a feature directory for extra files, as in
 [`wireguard-johto/`](nix/modules/wireguard-johto/), where the tunnel and
-metrics modules share a peer list.
+metrics modules share a peer list. See [`STYLE.md`](STYLE.md) for architecture
+and module conventions.
 
 ## Development
 

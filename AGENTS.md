@@ -2,7 +2,7 @@
 
 Johto runs the home lab. NixOS hosts Olivine and Goldenrod live in `nix/hosts/nixos/`. Flux workloads live in `k8s/`, and Cloudflare DNS lives in `terraform/`. Keep host secrets in `secrets/`, Kubernetes secrets in `k8s/secrets/`, and public SOPS recipients in `keys/`.
 
-Export each shared NixOS feature from `nix/modules/<feature>.nix`. Use `nix/modules/<feature>/` when a feature needs extra files. Select features in the host's `default.nix` or a shared list in `nix/hosts/features.nix`.
+Export each shared NixOS feature from `nix/modules/<feature>.nix`. Use `nix/modules/<feature>/` when a feature needs extra files. Select features in the host's `default.nix` or a shared list in `nix/hosts/features.nix`. Follow [`STYLE.md`](STYLE.md) for architecture, Nix module design, and repository style.
 
 ## Validate changes
 
