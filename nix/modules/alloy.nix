@@ -126,7 +126,7 @@ _: {
           }
         }
       ''
-      + lib.optionalString config.services.comin.enable ''
+      + lib.optionalString (config.services.comin.enable or false) ''
         prometheus.scrape "comin" {
           targets = [{
             __address__ = "127.0.0.1:${toString config.services.comin.exporter.port}",
