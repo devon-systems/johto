@@ -32,6 +32,7 @@ nix/
 k8s/                  Flux and application manifests
 secrets/              SOPS-encrypted host secrets
 keys/                 Public SOPS recipients
+policy/               Conftest and ast-grep policies
 terraform/            OpenTofu configuration for Cloudflare DNS
 docs/                 Service operations
 ```
