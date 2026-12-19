@@ -6,6 +6,17 @@
   flake.nixosModules.olivine = {
     networking.hostName = "olivine";
     system.stateVersion = "26.05";
+
+    # Keep downloads, GC, and comin evaluation tight on the 3.9 GiB / 40 GiB VPS.
+    nix = {
+      settings = {
+        download-buffer-size = 64 * 1024 * 1024;
+        keep-outputs = false;
+      };
+      gc.options = "--delete-older-than 3d";
+    };
+
+    systemd.services.comin.environment.NIX_CONFIG = "eval-cores = 1";
   };
 
   flake.nixosConfigurations.olivine = inputs.nixpkgs.lib.nixosSystem {

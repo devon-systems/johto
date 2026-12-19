@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.nixosModules.comin = {
+  flake.nixosModules.comin = {lib, ...}: {
     imports = [inputs.comin.nixosModules.comin];
 
     services.comin = {
@@ -17,6 +17,15 @@
           poller.period = 600;
         }
       ];
+    };
+
+    systemd.services.comin = {
+      environment.NIX_CONFIG = lib.mkDefault "eval-cores = 0";
+      serviceConfig = {
+        IOSchedulingClass = lib.mkDefault "idle";
+        MemoryHigh = lib.mkDefault "50%";
+        Nice = lib.mkDefault 10;
+      };
     };
   };
 }
