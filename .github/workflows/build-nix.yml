@@ -9,8 +9,10 @@ name: build-nix
       - .github/workflows/build-nix.yml
       - flake.lock
       - flake.nix
+      - keys/**
       - nix/**
       - scripts/ci-plan.py
+      - secrets/**
   workflow_dispatch:
     inputs:
       force:
@@ -29,13 +31,20 @@ env:
   NIX_CONFIG: |
     access-tokens = github.com=${{ github.token }}
     accept-flake-config = true
+    connect-timeout = 5
+    download-buffer-size = 268435456
+    fallback = true
+    http-connections = 64
+    max-substitution-jobs = 32
 
 jobs:
   plan:
-    name: Plan devShell build
+    name: Plan Nix builds
     runs-on: ubuntu-latest
     outputs:
-      default: ${{ steps.plan.outputs.default || 'false' }}
+      devshell: ${{ steps.plan.outputs.devshell || 'false' }}
+      goldenrod: ${{ steps.plan.outputs.goldenrod || 'false' }}
+      olivine: ${{ steps.plan.outputs.olivine || 'false' }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -62,13 +71,15 @@ jobs:
             flake.nix \
             flake.lock \
             nix/ \
+            secrets/ \
+            keys/ \
             scripts/ci-plan.py \
             .github/workflows/build-nix.yml)
           if [[ -n "$changed" ]]; then
             echo "eval=true" >> "$GITHUB_OUTPUT"
           else
             echo "eval=false" >> "$GITHUB_OUTPUT"
-            echo "Skipped devShell evaluation (no Nix or workflow changes)." >> "$GITHUB_STEP_SUMMARY"
+            echo "Skipped Nix build planning (no Nix, secret, key, or workflow changes)." >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Install Nix
         if: steps.paths.outputs.eval == 'true'
@@ -84,7 +95,16 @@ jobs:
           key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
           restore-keys: |
             nix-inputs-v2-
-      - name: Select uncached devShell build
+      - name: Cache Nix eval cache
+        if: steps.paths.outputs.eval == 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/nix/eval-cache-v*
+          key: nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'nix/**') }}
+          restore-keys: |
+            nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
+            nix-eval-v1-${{ runner.os }}-
+      - name: Select uncached Nix builds
         id: plan
         if: steps.paths.outputs.eval == 'true'
         env:
@@ -98,13 +118,17 @@ jobs:
           elif [[ -n "$BASE_SHA" ]] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
             args+=(--base "$BASE_SHA" --workflow .github/workflows/build-nix.yml)
           fi
-          python3 scripts/ci-plan.py devshell "${args[@]}" \
+          python3 scripts/ci-plan.py all "${args[@]}" \
             --github-output "$GITHUB_OUTPUT" \
             --summary "$GITHUB_STEP_SUMMARY"
 
-  build-devShell-default:
+  build-linux:
+    name: Build Linux targets
     needs: plan
-    if: needs.plan.outputs.default == 'true'
+    if: >-
+      needs.plan.outputs.goldenrod == 'true' ||
+      needs.plan.outputs.olivine == 'true' ||
+      needs.plan.outputs.devshell == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -124,11 +148,35 @@ jobs:
           key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
           restore-keys: |
             nix-inputs-v2-
+      - name: Cache Nix eval cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/nix/eval-cache-v*
+          key: nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'nix/**') }}
+          restore-keys: |
+            nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
+            nix-eval-v1-${{ runner.os }}-
       - name: Cachix
         uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
         continue-on-error: true
         with:
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
           name: alyraffauf
-      - name: Build devShell default
-        run: nix build --no-update-lock-file --print-out-paths .#devShells.x86_64-linux.default
+      - name: Build selected Linux targets
+        env:
+          BUILD_GOLDENROD: ${{ needs.plan.outputs.goldenrod }}
+          BUILD_OLIVINE: ${{ needs.plan.outputs.olivine }}
+          BUILD_DEVSHELL: ${{ needs.plan.outputs.devshell }}
+        run: |
+          set -euo pipefail
+          targets=()
+          if [[ "$BUILD_GOLDENROD" == "true" ]]; then
+            targets+=(.#nixosConfigurations.goldenrod.config.system.build.toplevel)
+          fi
+          if [[ "$BUILD_OLIVINE" == "true" ]]; then
+            targets+=(.#nixosConfigurations.olivine.config.system.build.toplevel)
+          fi
+          if [[ "$BUILD_DEVSHELL" == "true" ]]; then
+            targets+=(.#devShells.x86_64-linux.default)
+          fi
+          nix build --no-update-lock-file --print-out-paths "${targets[@]}"
