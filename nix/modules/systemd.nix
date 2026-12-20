@@ -5,17 +5,15 @@ _: {
       enableEmergencyMode = false;
     };
 
+    # tuned pulls gtk+3 (and transitively mesa-libgbm/wayland) on bare-metal hosts.
     system.forbiddenDependenciesRegexes = [
       "chromium"
       "electron"
       "firefox"
       "gtk4"
-      "gtk\\+3"
-      "mesa"
       "qtbase"
       "rustc"
       "texlive"
-      "wayland"
       "webkitgtk"
     ];
   };
