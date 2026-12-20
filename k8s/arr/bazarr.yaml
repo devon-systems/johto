@@ -13,6 +13,15 @@ spec:
         kind: GitRepository
         name: flux-system
       version: 0.1.3
+  install:
+    remediation:
+      retries: 3
+      remediateLastFailure: true
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+      strategy: rollback
   interval: 30m
   releaseName: bazarr
   targetNamespace: arr

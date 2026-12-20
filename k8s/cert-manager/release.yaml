@@ -23,6 +23,14 @@ spec:
       version: v1.22.0
   install:
     createNamespace: false
+    remediation:
+      retries: 3
+      remediateLastFailure: true
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+      strategy: rollback
   interval: 30m
   releaseName: cert-manager
   targetNamespace: cert-manager

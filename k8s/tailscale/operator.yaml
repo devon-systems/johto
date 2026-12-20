@@ -22,6 +22,14 @@ spec:
       version: 1.106.6
   install:
     createNamespace: false
+    remediation:
+      retries: 3
+      remediateLastFailure: true
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+      strategy: rollback
   interval: 30m
   releaseName: tailscale-operator
   targetNamespace: tailscale

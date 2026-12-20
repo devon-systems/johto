@@ -50,6 +50,12 @@ spec:
             readOnlyRootFilesystem: true
             capabilities:
               drop: [ALL]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
           volumeMounts:
             - name: runtime
               mountPath: /runtime
@@ -154,9 +160,11 @@ spec:
             medium: Memory
             sizeLimit: 64Mi
         - name: tmp
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 2Gi
         - name: transcode
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 20Gi
         - name: config
           hostPath:
             path: /mnt/Data/apps/plex

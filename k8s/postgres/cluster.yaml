@@ -3,13 +3,21 @@ kind: Cluster
 metadata:
   name: pg-shared
   namespace: cnpg-system
+  annotations:
+    # Prevent Flux from pruning the primary PostgreSQL Cluster if removed or moved by mistake.
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   affinity:
     nodeSelector:
       johto.narwhal-snapper-ts.net/workload: media
-  # Recreating this Cluster restores from the current archive. Before that,
-  # bump the WAL archiver serverName below so the new timeline does not write
-  # into the archive it restores from.
+  # IMPORTANT (DR recreate trap): spec.bootstrap is immutable on a live CNPG Cluster, so
+  # this block stays in Git after initial recovery. If pg-shared is ever deleted and
+  # recreated, it will restore from pg-shared-archive AND archive WAL to plugins[0].serverName.
+  # Before recreating the Cluster, you MUST bump plugins[0].parameters.serverName (e.g. to a
+  # new dated name) while leaving externalClusters[0].plugin.parameters.serverName pointing
+  # at the prior archive, so the new timeline does not overwrite the archive it restores from.
+  # Never change plugins[0].parameters.serverName on a live cluster without taking a fresh
+  # base backup, and never remove spec.bootstrap on a live cluster.
   bootstrap:
     recovery:
       source: pg-shared-archive
