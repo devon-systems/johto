@@ -45,8 +45,7 @@ Each shared feature has a named export. For example,
 Only [Goldenrod](nix/hosts/nixos/goldenrod/default.nix) selects it. Each host
 lists its features in its `default.nix`. Use a feature directory for extra
 files, as in [`wireguard-johto/`](nix/modules/wireguard-johto/), where the
-tunnel and metrics modules share a peer list. See [`STYLE.md`](STYLE.md) for
-architecture and module conventions.
+tunnel and metrics modules share a peer list.
 
 ## Development
 
