@@ -23,6 +23,14 @@
           after = ["johto-backup-metrics-start-${job}.service"];
           onSuccess = ["johto-backup-metrics-${job}.service"];
           onFailure = ["johto-backup-metrics-${job}.service"];
+          unitConfig = {
+            StartLimitBurst = 2;
+            StartLimitIntervalSec = "6h";
+          };
+          serviceConfig = {
+            Restart = "on-failure";
+            RestartSec = "2m";
+          };
         })
       config.services.restic.backups)
       (lib.listToAttrs (map (job:
