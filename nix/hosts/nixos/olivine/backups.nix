@@ -11,6 +11,7 @@ _: {
         ${config.services.k3s.package}/bin/k3s etcd-snapshot save &&
         ${config.services.k3s.package}/bin/k3s etcd-snapshot prune --snapshot-retention 5
       '';
+      checkOpts = ["--with-cache" "--read-data-subset=1/30"];
       extraBackupArgs = ["--cleanup-cache"];
       initialize = true;
       passwordFile = config.sops.secrets.restic-password.path;

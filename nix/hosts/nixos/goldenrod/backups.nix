@@ -22,13 +22,15 @@ _: {
       name,
       paths,
       pruneOpts,
+      exclude ? [],
       extraBackupArgs ? ["--cleanup-cache" "--compression max" "--no-scan"],
       inhibitsSleep ? true,
       backupPrepareCommand ? null,
       backupCleanupCommand ? null,
     }:
       {
-        inherit extraBackupArgs inhibitsSleep paths pruneOpts;
+        inherit exclude extraBackupArgs inhibitsSleep paths pruneOpts;
+        checkOpts = ["--with-cache" "--read-data-subset=1/30"];
         initialize = true;
         passwordFile = config.sops.secrets.restic-password.path;
         rcloneConfigFile = config.sops.secrets.rclone-b2.path;
@@ -53,6 +55,12 @@ _: {
         name = "audiobookshelf";
         paths = ["/mnt/Data/apps/audiobookshelf"];
         pruneOpts = rebuildableRetention;
+      };
+
+      calibre-web = appBackup {
+        name = "calibre-web";
+        paths = ["/mnt/Data/apps/calibre-web"];
+        pruneOpts = coreRetention;
       };
 
       forgejo = appBackup {
@@ -85,6 +93,12 @@ _: {
           };
         };
 
+      jellyfin = appBackup {
+        name = "jellyfin";
+        paths = ["/mnt/Data/apps/jellyfin"];
+        pruneOpts = rebuildableRetention;
+      };
+
       k3s-local-path = appBackup {
         name = "k3s-local-path";
         paths = ["/var/lib/rancher/k3s/storage"];
@@ -115,15 +129,21 @@ _: {
         pruneOpts = coreRetention;
       };
 
+      pinepods = appBackup {
+        name = "pinepods";
+        paths = ["/mnt/Data/apps/pinepods"];
+        pruneOpts = coreRetention;
+      };
+
       plex = appBackup {
         name = "plex";
         paths = ["/mnt/Data/apps/plex"];
         pruneOpts = rebuildableRetention;
-        extraBackupArgs = [
-          "--cleanup-cache"
-          "--compression max"
-          "--no-scan"
-          "--exclude=\"/mnt/Data/apps/plex/Library/Application Support/Plex Media Server/Plug-in Support/Databases\""
+        # Exclude live SQLite files while keeping Plex's scheduled .db-YYYY-MM-DD dumps.
+        exclude = [
+          "/mnt/Data/apps/plex/Library/Application Support/Plex Media Server/Plug-in Support/Databases/*.db"
+          "/mnt/Data/apps/plex/Library/Application Support/Plex Media Server/Plug-in Support/Databases/*.db-shm"
+          "/mnt/Data/apps/plex/Library/Application Support/Plex Media Server/Plug-in Support/Databases/*.db-wal"
         ];
       };
 

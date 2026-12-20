@@ -3,6 +3,7 @@ _: {
     services.restic.backups.uptime-kuma = {
       paths = ["/var/lib/uptime-kuma"];
       repository = "rclone:b2:aly-backups/johto/olivine/uptime-kuma";
+      checkOpts = ["--with-cache" "--read-data-subset=1/30"];
       extraBackupArgs = ["--cleanup-cache" "--compression max" "--no-scan"];
       initialize = true;
       passwordFile = config.sops.secrets.restic-password.path;
