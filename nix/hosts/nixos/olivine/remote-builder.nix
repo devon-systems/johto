@@ -7,6 +7,7 @@
     };
 
     nix = {
+      distributedBuilds = true;
       buildMachines = [
         {
           hostName = "10.254.2.3";

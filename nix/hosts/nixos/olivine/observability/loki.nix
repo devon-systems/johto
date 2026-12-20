@@ -26,7 +26,14 @@ _: {
           delete_request_store = "filesystem";
         };
 
-        limits_config.retention_period = "30d";
+        limits_config = {
+          retention_period = "14d";
+          ingestion_rate_mb = 1;
+          ingestion_burst_size_mb = 2;
+          per_stream_rate_limit = "512KB";
+          per_stream_rate_limit_burst = "1MB";
+          max_line_size = "256KB";
+        };
 
         schema_config.configs = [
           {

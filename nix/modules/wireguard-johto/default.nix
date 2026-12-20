@@ -42,15 +42,28 @@
         ips = ["${currentNode.address}/24"];
         listenPort = 51820;
         privateKeyFile = config.sops.secrets.wireguard-johto-private.path;
-        postSetup = ''
-          ${resolvectl} dns johto 10.254.2.2
-          ${resolvectl} domain johto ~johto
-          ${resolvectl} default-route johto false
-        '';
         peers = lib.mapAttrsToList makePeer peerNodes;
       };
     };
 
-    systemd.services.wireguard-johto.after = ["systemd-resolved.service"];
+    systemd.services = {
+      wireguard-johto.after = ["systemd-resolved.service"];
+      wireguard-johto-dns = {
+        description = "Configure split DNS for the Johto WireGuard interface";
+        after = ["wireguard-johto.service" "systemd-resolved.service"];
+        bindsTo = ["wireguard-johto.service"];
+        partOf = ["systemd-resolved.service"];
+        wantedBy = ["wireguard-johto.service" "systemd-resolved.service"];
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+          ExecStart = [
+            "${resolvectl} dns johto 10.254.2.2"
+            "${resolvectl} domain johto ~johto"
+            "${resolvectl} default-route johto false"
+          ];
+        };
+      };
+    };
   };
 }
