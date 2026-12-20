@@ -15,7 +15,7 @@ spec:
       labels:
         app.kubernetes.io/name: uptime-kuma
       annotations:
-        security.aly.codes/exception-added-capabilities: NET_RAW is required for ICMP ping monitors.
+        security.aly.codes/exception-drop-all: Embedded MariaDB startup runs chmod/chown as root and ICMP monitors need NET_RAW.
         security.aly.codes/exception-net-raw: ICMP monitors use raw sockets.
         security.aly.codes/exception-host-path:
           The existing SQLite data directory is
@@ -36,11 +36,6 @@ spec:
         - name: uptime-kuma
           securityContext:
             allowPrivilegeEscalation: false
-            capabilities:
-              drop:
-                - ALL
-              add:
-                - NET_RAW
           image: louislam/uptime-kuma:2@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e
           ports:
             - containerPort: 3001

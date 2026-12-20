@@ -189,6 +189,9 @@ spec:
       labels:
         app: immich
       annotations:
+        security.aly.codes/exception-drop-all:
+          Immich reads Goldenrod hostPath storage containing files owned by
+          non-root UIDs and needs CAP_DAC_OVERRIDE.
         security.aly.codes/exception-host-path:
           The photo library remains on Goldenrod's
           backed-up storage.
@@ -209,7 +212,7 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
-                - ALL
+                - NET_RAW
           image: ghcr.io/immich-app/immich-server:v4.0.0@sha256:88829492f94adbfd74200408039fb0be870ebeff1c374976a55a8bfdc7f90ed0
           env:
             - { name: DB_DATABASE_NAME, value: immich }
