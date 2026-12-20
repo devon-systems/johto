@@ -52,6 +52,10 @@ spec:
     spec:
       automountServiceAccountToken: false
       securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 1000
+        fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
       enableServiceLinks: false
@@ -63,7 +67,7 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
-                - NET_RAW
+                - ALL
           image: valkey/valkey:9-alpine@sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a
           args:
             [
@@ -91,7 +95,8 @@ spec:
             limits: { memory: 1250Mi }
       volumes:
         - name: data
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 256Mi
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -114,6 +119,9 @@ spec:
         app: machine-learning
       annotations:
         security.aly.codes/exception-host-path: The model cache resides on Goldenrod.
+        security.aly.codes/exception-non-root:
+          The upstream image runs as root against
+          the host model cache on Goldenrod.
     spec:
       automountServiceAccountToken: false
       securityContext:
@@ -128,7 +136,7 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
-                - NET_RAW
+                - ALL
           image: ghcr.io/immich-app/immich-machine-learning:v4.0.0-openvino@sha256:3dc8831f8b3ce22078011682a64a1ca31b8763158ef5d8ce5df28ed91e1e2cd9
           env:
             - { name: MACHINE_LEARNING_CACHE_FOLDER, value: /cache }
@@ -184,6 +192,9 @@ spec:
         security.aly.codes/exception-host-path:
           The photo library remains on Goldenrod's
           backed-up storage.
+        security.aly.codes/exception-non-root:
+          The upstream image runs as root against
+          root-owned photo storage on Goldenrod.
     spec:
       automountServiceAccountToken: false
       securityContext:
@@ -198,7 +209,7 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
-                - NET_RAW
+                - ALL
           image: ghcr.io/immich-app/immich-server:v4.0.0@sha256:88829492f94adbfd74200408039fb0be870ebeff1c374976a55a8bfdc7f90ed0
           env:
             - { name: DB_DATABASE_NAME, value: immich }

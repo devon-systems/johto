@@ -15,10 +15,16 @@ spec:
       labels:
         app: calibre-web
       annotations:
+        security.aly.codes/exception-drop-all:
+          LinuxServer s6-overlay and DOCKER_MODS require capabilities
+          to install mods, chown config files, and drop privileges to PUID/PGID.
         security.aly.codes/exception-host-port: Existing LAN access uses Goldenrod's port 8083.
         security.aly.codes/exception-host-path:
           The book library and application state
           remain on Goldenrod's backed-up storage.
+        security.aly.codes/exception-non-root:
+          LinuxServer s6-overlay starts as root to apply DOCKER_MODS
+          and drop privileges to PUID 1000.
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -37,7 +43,7 @@ spec:
           image: lscr.io/linuxserver/calibre-web:0.6.27-ls404@sha256:80b2a77b5925441c76607619fd406694570a50a0e32c229198dbb39e72da6fed
           env:
             - name: DOCKER_MODS
-              value: linuxserver/mods:universal-calibre
+              value: linuxserver/mods:universal-calibre@sha256:ce8b4840c0c638f716a1c69a4748fe54bf42c2fa6a38e52856b849cc4d9b3f14
             - name: PUID
               value: "1000"
             - name: PGID

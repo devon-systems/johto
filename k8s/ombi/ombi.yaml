@@ -14,6 +14,13 @@ spec:
     metadata:
       labels:
         app: ombi
+      annotations:
+        security.aly.codes/exception-drop-all:
+          LinuxServer s6-overlay requires capabilities
+          to chown config files and drop privileges to PUID/PGID.
+        security.aly.codes/exception-non-root:
+          LinuxServer s6-overlay starts as root
+          before dropping privileges to PUID 1000.
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -29,12 +36,18 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
-                - NET_RAW
+                - ALL
           image: lscr.io/linuxserver/ombi:latest@sha256:4c16d9946529cb8006d1ed77fd29795e49363c6051de98ab86ab3c51f1c3ec0f
           command:
             - sh
             - -c
             - cp /credentials/database.json /config/database.json
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
           volumeMounts:
             - name: config
               mountPath: /config
@@ -88,7 +101,9 @@ spec:
               mountPath: /config
       volumes:
         - name: config
-          emptyDir: {}
+          emptyDir:
+            medium: Memory
+            sizeLimit: 64Mi
         - name: database-configuration
           secret:
             secretName: ombi-database-configuration

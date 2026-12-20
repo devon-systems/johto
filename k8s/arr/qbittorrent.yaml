@@ -17,12 +17,18 @@ spec:
       labels:
         app.kubernetes.io/name: qbittorrent
       annotations:
+        security.aly.codes/exception-drop-all:
+          LinuxServer s6-overlay requires capabilities
+          to chown config files and drop privileges to PUID/PGID.
         security.aly.codes/exception-host-network:
           Peer traffic uses the media host network
           and its configured inbound ports.
         security.aly.codes/exception-host-path:
           Torrent state and shared media remain
           on Goldenrod's existing filesystems.
+        security.aly.codes/exception-non-root:
+          LinuxServer s6-overlay starts as root
+          before dropping privileges to PUID 888.
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false

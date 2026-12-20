@@ -18,6 +18,9 @@ spec:
         security.aly.codes/exception-host-path:
           The existing wallet data directory remains
           on Goldenrod's backed-up storage.
+        security.aly.codes/exception-non-root:
+          The upstream image runs as root against
+          root-owned host storage on Goldenrod.
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -33,7 +36,7 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
-                - NET_RAW
+                - ALL
           image: ghcr.io/getalby/hub:v1.24.10@sha256:52b575fd16581972d6a693d9c97a0611896f51b515262c80a476744da9a99743
           env:
             - name: WORK_DIR

@@ -12,6 +12,8 @@ spec:
     metadata:
       labels:
         app: watsup
+      annotations:
+        security.aly.codes/exception-non-root: The upstream image does not define a non-root USER.
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -26,7 +28,7 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
-                - NET_RAW
+                - ALL
           image: ghcr.io/alyraffauf/watsup:latest@sha256:a6c521da6597e7c022beb1a86e1daaa8e002583accb1c22c2765b898293d0c50
           imagePullPolicy: IfNotPresent
           env:

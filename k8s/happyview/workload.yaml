@@ -14,6 +14,10 @@ spec:
     metadata:
       labels:
         app: happyview
+      annotations:
+        security.aly.codes/exception-non-root:
+          The upstream image runs as root so entrypoint.sh
+          can rewrite root-owned files under /srv/static.
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -26,7 +30,7 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
-                - NET_RAW
+                - ALL
           image: ghcr.io/gamesgamesgamesgamesgames/happyview:2.17.15@sha256:333faed975b03e95d2aac08c45b9153d6d668c8b359f381eaa78ca97b12dc9f2
           envFrom:
             - secretRef:

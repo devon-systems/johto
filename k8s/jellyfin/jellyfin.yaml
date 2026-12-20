@@ -17,6 +17,9 @@ spec:
       annotations:
         security.aly.codes/exception-host-path: Media, configuration, and
           transcode cache reside on Goldenrod.
+        security.aly.codes/exception-non-root:
+          The upstream image runs as root against root-owned
+          host configuration and cache directories.
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -32,7 +35,7 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
-                - NET_RAW
+                - ALL
           # Version and digest are set in kustomization.yaml.
           image: jellyfin/jellyfin
           env:

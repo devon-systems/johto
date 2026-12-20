@@ -15,9 +15,15 @@ spec:
       labels:
         app: forgejo
       annotations:
+        security.aly.codes/exception-drop-all:
+          The standard Forgejo image uses s6-overlay and requires
+          capabilities to chown /data and drop privileges to the git user.
         security.aly.codes/exception-host-path:
           Repositories and application state remain
           on Goldenrod's backed-up storage.
+        security.aly.codes/exception-non-root:
+          The standard Forgejo image starts as root via s6-overlay
+          before dropping privileges to uid 1000.
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false

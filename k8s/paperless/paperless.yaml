@@ -46,6 +46,10 @@ spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
       securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 1000
+        fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
       nodeSelector: { johto.narwhal-snapper-ts.net/workload: media }
@@ -55,7 +59,7 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
-                - NET_RAW
+                - ALL
           image: valkey/valkey:9-alpine@sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a
           args:
             [valkey-server, --maxmemory, 1gb, --maxmemory-policy, volatile-lru]
@@ -83,6 +87,7 @@ spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
       securityContext:
+        runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
       nodeSelector: { johto.narwhal-snapper-ts.net/workload: media }
@@ -92,7 +97,7 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
-                - NET_RAW
+                - ALL
           image: apache/tika:3.4.0.0-full@sha256:33d96e4c936b4bc716e9ca310a2e8d93f609be55571e9f777ae247e85462306f
           startupProbe:
             tcpSocket: { port: 9998 }
@@ -118,6 +123,9 @@ spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
       securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
         seccompProfile:
           type: RuntimeDefault
       nodeSelector: { johto.narwhal-snapper-ts.net/workload: media }
@@ -127,7 +135,7 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
-                - NET_RAW
+                - ALL
           image: gotenberg/gotenberg:9@sha256:bb1516dc41ef6cfdea4a38101db56613d21238c6e7bd4cc0066c054a83634c1d
           startupProbe:
             httpGet: { path: /health, port: 3000 }
@@ -153,9 +161,15 @@ spec:
       labels:
         app: paperless
       annotations:
+        security.aly.codes/exception-drop-all:
+          Paperless-ngx s6-overlay requires capabilities to remap
+          USERMAP_UID/GID, chown volumes, and drop privileges.
         security.aly.codes/exception-host-path:
           Document storage and the scanner consumption
           directory reside on Goldenrod.
+        security.aly.codes/exception-non-root:
+          Paperless-ngx s6-overlay starts as root to apply
+          USERMAP_UID 1000 before dropping privileges.
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false

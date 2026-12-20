@@ -23,7 +23,9 @@ spec:
       labels:
         app.kubernetes.io/name: {{ $name }}
       annotations:
+        security.aly.codes/exception-drop-all: LinuxServer s6-overlay and the prepare-config initContainer require capabilities to chown state and drop privileges to PUID/PGID.
         security.aly.codes/exception-host-path: Library, download, archive, and legacy import paths use Goldenrod's existing filesystems.
+        security.aly.codes/exception-non-root: LinuxServer s6-overlay and the prepare-config initContainer start as root before dropping privileges to PUID 911.
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -36,8 +38,9 @@ spec:
         - name: wait-for-postgres
           securityContext:
             allowPrivilegeEscalation: false
+            runAsNonRoot: true
             capabilities:
-              drop: [NET_RAW]
+              drop: [ALL]
           image: {{ required "database.clientImage is required" .Values.database.clientImage | quote }}
           command: ["/bin/sh", "-ec"]
           args:
@@ -47,6 +50,12 @@ spec:
                 echo "Waiting for PostgreSQL databases to accept authenticated queries"
                 sleep 5
               done
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
           env:
             - name: PGCONNECT_TIMEOUT
               value: "5"
@@ -84,6 +93,12 @@ spec:
               fi
 
               chown -R 911:911 /config
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
           volumeMounts:
             - name: config
               mountPath: /config
@@ -107,6 +122,12 @@ spec:
               {{- end }}
               test -n "$api_key"
               printf %s "$api_key" > /run/exportarr/api-key
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
           volumeMounts:
             - name: config
               mountPath: /config-read
@@ -214,7 +235,7 @@ spec:
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
-              drop: [NET_RAW]
+              drop: [ALL]
           image: {{ required "exporter.image is required when exporter.enabled" .Values.exporter.image | quote }}
           args: [{{ $name | quote }}]
           env:
@@ -268,5 +289,7 @@ spec:
             type: Directory
         {{- if $exporterEnabled }}
         - name: exporter-api-key
-          emptyDir: {}
+          emptyDir:
+            medium: Memory
+            sizeLimit: 16Mi
         {{- end }}

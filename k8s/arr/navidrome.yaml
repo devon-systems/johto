@@ -18,6 +18,9 @@ spec:
         security.aly.codes/exception-host-path:
           Music is read from Goldenrod's shared
           media filesystem.
+        security.aly.codes/exception-non-root:
+          The upstream image does not define a non-root
+          USER and existing PVC data is root-owned.
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -32,7 +35,7 @@ spec:
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
-              drop: [NET_RAW]
+              drop: [ALL]
           image: deluan/navidrome:0.65.0@sha256:9e53a54af883627d7c4ca54a7a11c804e4b89844544eb715656fa93badce0ce4
           env:
             - name: ND_ADDRESS

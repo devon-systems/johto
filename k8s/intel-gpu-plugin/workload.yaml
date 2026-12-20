@@ -15,6 +15,9 @@ spec:
         security.aly.codes/exception-host-path:
           The device plugin reads DRM devices and
           registers GPU resources through kubelet sockets and CDI.
+        security.aly.codes/exception-non-root:
+          The device plugin requires root access to kubelet
+          device-plugin sockets and /var/run/cdi.
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false

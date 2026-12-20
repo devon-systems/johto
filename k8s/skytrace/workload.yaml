@@ -16,6 +16,9 @@ spec:
         app: skytrace
     spec:
       securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
       automountServiceAccountToken: false
@@ -28,7 +31,7 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
-                - NET_RAW
+                - ALL
           image: ghcr.io/alyraffauf/skytrace:latest@sha256:d7d1ee7fcd0f64ad85ecb93321441aaa8e32feea9cb15f6f8a4f514c09e0f110
           ports:
             - name: http

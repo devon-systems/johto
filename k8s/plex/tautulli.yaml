@@ -15,9 +15,15 @@ spec:
       labels:
         app.kubernetes.io/name: tautulli
       annotations:
+        security.aly.codes/exception-drop-all:
+          Tautulli start.sh requires capabilities to chown /config
+          and drop privileges to PUID/PGID.
         security.aly.codes/exception-host-path:
           Plex statistics and cache remain on Goldenrod's
           existing filesystems.
+        security.aly.codes/exception-non-root:
+          Tautulli start.sh starts as root before dropping
+          privileges to PUID 1000.
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -57,6 +63,9 @@ spec:
             tcpSocket:
               port: http
           resources:
+            requests:
+              cpu: 25m
+              memory: 128Mi
             limits:
               memory: 512Mi
           volumeMounts:

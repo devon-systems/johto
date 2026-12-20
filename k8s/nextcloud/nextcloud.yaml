@@ -52,6 +52,10 @@ spec:
     spec:
       automountServiceAccountToken: false
       securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 1000
+        fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
       enableServiceLinks: false
@@ -63,7 +67,7 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
-                - NET_RAW
+                - ALL
           image: valkey/valkey:9-alpine@sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a
           args:
             [
@@ -91,7 +95,8 @@ spec:
             limits: { memory: 384Mi }
       volumes:
         - name: data
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 256Mi
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -108,6 +113,9 @@ spec:
       labels:
         app: collabora
       annotations:
+        security.aly.codes/exception-drop-all:
+          Collabora document isolation relies on default container
+          capabilities alongside MKNOD for jail setup.
         security.aly.codes/exception-seccomp:
           Collabora document jails use namespace and
           mount operations outside RuntimeDefault.
@@ -122,6 +130,8 @@ spec:
       enableServiceLinks: false
       nodeSelector:
         johto.narwhal-snapper-ts.net/workload: media
+      securityContext:
+        runAsNonRoot: true
       containers:
         - name: collabora
           image: docker.io/collabora/code:latest@sha256:4bd55e0ce1d019bd491c661136c69eac51d8e2d0b273ce3d3da33f54f2fc798d
@@ -174,9 +184,15 @@ spec:
       labels:
         app: nextcloud
       annotations:
+        security.aly.codes/exception-drop-all:
+          The Nextcloud Apache entrypoint requires capabilities
+          to chown /var/www/html and drop worker privileges to www-data.
         security.aly.codes/exception-host-path:
           The existing Nextcloud data directory
           remains on Goldenrod's backed-up storage.
+        security.aly.codes/exception-non-root:
+          The Nextcloud Apache entrypoint starts as root
+          before spawning www-data workers.
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -286,7 +302,8 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
-                - NET_RAW
+                - ALL
+            runAsNonRoot: true
             runAsUser: 33
             runAsGroup: 33
           resources:

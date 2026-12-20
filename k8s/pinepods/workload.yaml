@@ -5,6 +5,8 @@ metadata:
   namespace: pinepods
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: pinepods
@@ -13,9 +15,15 @@ spec:
       labels:
         app: pinepods
       annotations:
+        security.aly.codes/exception-drop-all:
+          PinePods startup.sh requires capabilities to chown mounted
+          directories and drop privileges to PUID/PGID.
         security.aly.codes/exception-host-path:
           Downloads, local media, and application
           backups reside on Goldenrod.
+        security.aly.codes/exception-non-root:
+          PinePods startup.sh starts as root before dropping
+          privileges to PUID 911.
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
