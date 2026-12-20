@@ -1,4 +1,4 @@
-"""Validate the latest Immich database dump before Restic runs and publish its timestamp."""
+"""Validate the latest Immich dump before Restic runs and publish its timestamp."""
 
 from __future__ import annotations
 
@@ -43,13 +43,14 @@ def publish_metric(metric_path: Path, timestamp: int) -> None:
         os.fchmod(descriptor, 0o644)
         with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
             handle.write(
-                "# HELP johto_immich_dump_timestamp_seconds UNIX timestamp of the latest validated Immich database dump.\n"
+                "# HELP johto_immich_dump_timestamp_seconds "
+                "UNIX timestamp of the latest validated Immich database dump.\n"
                 "# TYPE johto_immich_dump_timestamp_seconds gauge\n"
                 f"johto_immich_dump_timestamp_seconds {timestamp}\n"
             )
             handle.flush()
             os.fsync(handle.fileno())
-        os.replace(temp_path, metric_path)
+        temp_path.replace(metric_path)
     finally:
         temp_path.unlink(missing_ok=True)
 
@@ -61,7 +62,7 @@ def check_dump(
     max_age_seconds: int = DEFAULT_MAX_AGE_SECONDS,
     now: float | None = None,
 ) -> int:
-    """Verify the latest Immich dump is fresh, valid gzip, and stable during verification."""
+    """Verify the latest Immich dump is fresh, valid gzip, and stable."""
     dump = newest_dump(backups_dir)
     before = dump.stat()
     timestamp = int(before.st_mtime)
@@ -69,7 +70,8 @@ def check_dump(
     age = current_time - timestamp
     if age < 0 or age > max_age_seconds:
         raise ValueError(
-            f"Immich database dump {dump.name} is older than {max_age_seconds}s or dated in the future (age={age}s)"
+            f"Immich database dump {dump.name} is older than {max_age_seconds}s "
+            f"or dated in the future (age={age}s)"
         )
 
     verify_gzip_integrity(dump)
@@ -121,10 +123,10 @@ def main(argv: list[str] | None = None) -> int:
             metric_path=args.metric_output,
             max_age_seconds=args.max_age_seconds,
         )
-        return 0
     except (OSError, ValueError, EOFError, gzip.BadGzipFile) as err:
         print(f"immich-backup-check: {err}", file=sys.stderr)
         return 1
+    return 0
 
 
 if __name__ == "__main__":

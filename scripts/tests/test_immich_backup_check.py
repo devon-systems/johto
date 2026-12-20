@@ -19,7 +19,7 @@ spec.loader.exec_module(checker)
 
 
 class ImmichBackupCheckTests(unittest.TestCase):
-    def test_valid_fresh_dump_publishes_metric(self):
+    def test_valid_fresh_dump_publishes_metric(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             backups = root / "backups"
@@ -48,7 +48,7 @@ class ImmichBackupCheckTests(unittest.TestCase):
             )
             self.assertEqual([p.name for p in metrics.iterdir()], ["immich-dump.prom"])
 
-    def test_stale_dump_is_rejected(self):
+    def test_stale_dump_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             dump = root / "immich-db-backup-stale.sql.gz"
@@ -61,7 +61,7 @@ class ImmichBackupCheckTests(unittest.TestCase):
                     now=1_700_050_000,
                 )
 
-    def test_corrupt_gzip_is_rejected(self):
+    def test_corrupt_gzip_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             dump = root / "immich-db-backup-bad.sql.gz"
@@ -74,7 +74,7 @@ class ImmichBackupCheckTests(unittest.TestCase):
                     now=1_700_000_100,
                 )
 
-    def test_unwritable_metric_dir_does_not_fail_backup_or_leak_tmp(self):
+    def test_unwritable_metric_dir_does_not_fail_backup_or_leak_tmp(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             dump = root / "immich-db-backup-ok.sql.gz"

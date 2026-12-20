@@ -25,9 +25,12 @@
         (lib.fileset.fileFilter (file: file.hasExt "nix") ./.)
       ];
     };
-    scriptsSource = lib.fileset.toSource {
+    pythonSource = lib.fileset.toSource {
       root = ../.;
-      fileset = ../scripts;
+      fileset = lib.fileset.unions [
+        ../scripts
+        ./hosts/nixos/goldenrod/_immich-backup-check.py
+      ];
     };
   in {
     checks = {
@@ -63,9 +66,13 @@
         extraTestsDir = ../policy/ast-grep/tests;
       };
 
-      scripts-typecheck = inputs.dvnpkgs.lib.hygiene.mkScriptsTypecheck {
+      python-quality = inputs.dvnpkgs.lib.hygiene.mkPythonCheck {
         inherit lib pkgs;
-        src = scriptsSource;
+        src = pythonSource;
+        paths = [
+          "scripts"
+          "nix/hosts/nixos/goldenrod/_immich-backup-check.py"
+        ];
       };
 
       renovate-config = inputs.dvnpkgs.lib.hygiene.mkRenovateCheck {
