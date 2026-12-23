@@ -24,6 +24,7 @@ spec:
           The upstream image runs as root against root-owned
           host storage on Olivine.
     spec:
+      priorityClassName: johto-interactive
       automountServiceAccountToken: false
       enableServiceLinks: false
       securityContext:
@@ -64,7 +65,7 @@ spec:
               memory: 1Gi
             requests:
               cpu: 50m
-              memory: 384Mi
+              memory: 640Mi
           volumeMounts:
             - name: data
               mountPath: /app/data

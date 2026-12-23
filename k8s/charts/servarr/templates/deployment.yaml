@@ -27,6 +27,7 @@ spec:
         security.aly.codes/exception-host-path: Library, download, archive, and legacy import paths use Goldenrod's existing filesystems.
         security.aly.codes/exception-non-root: LinuxServer s6-overlay and the prepare-config initContainer start as root before dropping privileges to PUID 911.
     spec:
+      priorityClassName: johto-background
       automountServiceAccountToken: false
       enableServiceLinks: false
       securityContext:

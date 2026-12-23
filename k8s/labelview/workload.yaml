@@ -33,6 +33,7 @@ spec:
         app: labelview
         app.kubernetes.io/name: labelview
     spec:
+      priorityClassName: johto-background
       automountServiceAccountToken: false
       enableServiceLinks: false
       terminationGracePeriodSeconds: 30
@@ -93,7 +94,7 @@ spec:
           resources:
             requests:
               cpu: 250m
-              memory: 1Gi
+              memory: 2304Mi
             limits:
               cpu: "2"
               memory: 4Gi

@@ -25,6 +25,8 @@ _: {
       exclude ? [],
       extraBackupArgs ? ["--cleanup-cache" "--compression max" "--no-scan"],
       inhibitsSleep ? true,
+      start ? "07:15:00",
+      jitter ? "5h",
       backupPrepareCommand ? null,
       backupCleanupCommand ? null,
     }:
@@ -36,9 +38,9 @@ _: {
         rcloneConfigFile = config.sops.secrets.rclone-b2.path;
         repository = "rclone:b2:aly-backups/johto/goldenrod/${name}";
         timerConfig = {
-          OnCalendar = "daily";
+          OnCalendar = "*-*-* ${start} America/New_York";
           Persistent = true;
-          RandomizedDelaySec = "3h";
+          RandomizedDelaySec = jitter;
         };
       }
       // lib.optionalAttrs (backupPrepareCommand != null) {inherit backupPrepareCommand;}
@@ -71,6 +73,9 @@ _: {
 
       garage = appBackup {
         name = "garage";
+        # Garage stops during its backup. Keep this job overnight.
+        start = "00:00:00";
+        jitter = "3h";
         paths = ["/mnt/Data/apps/garage"];
         pruneOpts = coreRetention;
         backupPrepareCommand = "${pkgs.systemd}/bin/systemctl stop garage";
@@ -169,7 +174,11 @@ _: {
     systemd.services = lib.mapAttrs' (name: _:
       lib.nameValuePair "restic-backups-${name}" {
         unitConfig.RequiresMountsFor = ["/mnt/Data"];
-        serviceConfig.ExecStartPre = lib.mkBefore ["${pkgs.util-linux}/bin/mountpoint -q /mnt/Data"];
+        serviceConfig = {
+          ExecStartPre = lib.mkBefore ["${pkgs.util-linux}/bin/mountpoint -q /mnt/Data"];
+          CPUWeight = 25;
+          IOWeight = 25;
+        };
       }) (lib.filterAttrs (_: backup:
       backup.paths != null && lib.any (path: path == "/mnt/Data" || lib.hasPrefix "/mnt/Data/" path) backup.paths)
     config.services.restic.backups);

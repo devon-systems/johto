@@ -37,6 +37,7 @@ spec:
           The PostgreSQL entrypoint starts as root before
           dropping privileges to the postgres user.
     spec:
+      priorityClassName: johto-critical
       automountServiceAccountToken: false
       securityContext:
         seccompProfile:

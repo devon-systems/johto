@@ -43,6 +43,7 @@ spec:
   template:
     metadata: { labels: { app: valkey } }
     spec:
+      priorityClassName: johto-background
       automountServiceAccountToken: false
       enableServiceLinks: false
       securityContext:
@@ -84,6 +85,7 @@ spec:
   template:
     metadata: { labels: { app: tika } }
     spec:
+      priorityClassName: johto-background
       automountServiceAccountToken: false
       enableServiceLinks: false
       securityContext:
@@ -120,6 +122,7 @@ spec:
   template:
     metadata: { labels: { app: gotenberg } }
     spec:
+      priorityClassName: johto-background
       automountServiceAccountToken: false
       enableServiceLinks: false
       securityContext:
@@ -171,6 +174,7 @@ spec:
           Paperless-ngx s6-overlay starts as root to apply
           USERMAP_UID 1000 before dropping privileges.
     spec:
+      priorityClassName: johto-background
       automountServiceAccountToken: false
       enableServiceLinks: false
       nodeSelector: { johto.narwhal-snapper-ts.net/workload: media }
@@ -235,7 +239,7 @@ spec:
           readinessProbe:
             tcpSocket: { port: 8000 }
           resources:
-            requests: { cpu: 100m, memory: 2Gi }
+            requests: { cpu: 100m, memory: 1280Mi }
             limits: { memory: 4Gi }
           volumeMounts:
             - { name: data, mountPath: /paperless/data }

@@ -50,6 +50,7 @@ spec:
       labels:
         app: valkey
     spec:
+      priorityClassName: johto-interactive
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
@@ -126,6 +127,7 @@ spec:
           MKNOD creates device nodes inside
           Collabora document jails.
     spec:
+      priorityClassName: johto-interactive
       automountServiceAccountToken: false
       enableServiceLinks: false
       nodeSelector:
@@ -151,7 +153,7 @@ spec:
           resources:
             requests:
               cpu: 100m
-              memory: 1Gi
+              memory: 640Mi
             limits:
               memory: 4Gi
           startupProbe:
@@ -194,6 +196,7 @@ spec:
           The Nextcloud Apache entrypoint starts as root
           before spawning www-data workers.
     spec:
+      priorityClassName: johto-interactive
       automountServiceAccountToken: false
       enableServiceLinks: false
       nodeSelector:
@@ -308,7 +311,7 @@ spec:
             runAsGroup: 33
           resources:
             requests: { cpu: 25m, memory: 64Mi }
-            limits: { memory: 128Mi }
+            limits: { memory: 512Mi }
           volumeMounts:
             - name: html
               mountPath: /var/www/html

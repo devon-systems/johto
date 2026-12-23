@@ -16,6 +16,7 @@ spec:
       annotations:
         security.aly.codes/exception-host-path: Archives are stored on Goldenrod and backed up by restic.
     spec:
+      priorityClassName: johto-background
       automountServiceAccountToken: false
       enableServiceLinks: false
       terminationGracePeriodSeconds: 60

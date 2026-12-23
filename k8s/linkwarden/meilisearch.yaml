@@ -25,6 +25,7 @@ spec:
       labels:
         app: meilisearch
     spec:
+      priorityClassName: johto-background
       automountServiceAccountToken: false
       enableServiceLinks: false
       nodeSelector:

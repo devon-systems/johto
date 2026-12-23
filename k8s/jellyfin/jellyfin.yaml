@@ -21,6 +21,7 @@ spec:
           The upstream image runs as root against root-owned
           host configuration and cache directories.
     spec:
+      priorityClassName: johto-interactive
       automountServiceAccountToken: false
       enableServiceLinks: false
       nodeSelector:
@@ -49,7 +50,7 @@ spec:
           resources:
             requests:
               cpu: 250m
-              memory: 1Gi
+              memory: 512Mi
               gpu.intel.com/i915: "1"
             limits:
               memory: 4Gi

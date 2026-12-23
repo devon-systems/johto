@@ -30,6 +30,7 @@
       fileset = lib.fileset.unions [
         ../scripts
         ./hosts/nixos/goldenrod/_immich-backup-check.py
+        ./hosts/nixos/olivine/observability/_resource-report.py
       ];
     };
   in {
@@ -72,6 +73,7 @@
         paths = [
           "scripts"
           "nix/hosts/nixos/goldenrod/_immich-backup-check.py"
+          "nix/hosts/nixos/olivine/observability/_resource-report.py"
         ];
       };
 

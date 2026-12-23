@@ -17,6 +17,7 @@ spec:
       labels:
         app: pocket-id
     spec:
+      priorityClassName: johto-critical
       securityContext:
         runAsNonRoot: true
         seccompProfile:

@@ -30,6 +30,7 @@ spec:
           LinuxServer s6-overlay starts as root
           before dropping privileges to PUID 888.
     spec:
+      priorityClassName: johto-opportunistic
       automountServiceAccountToken: false
       enableServiceLinks: false
       securityContext:
@@ -72,7 +73,7 @@ spec:
           resources:
             requests:
               cpu: 100m
-              memory: 1Gi
+              memory: 512Mi
             limits:
               memory: 8Gi
           startupProbe:

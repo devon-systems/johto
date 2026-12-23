@@ -7,6 +7,7 @@ metadata:
     # Prevent Flux from pruning the primary PostgreSQL Cluster if removed or moved by mistake.
     kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
+  priorityClassName: johto-critical
   affinity:
     nodeSelector:
       johto.narwhal-snapper-ts.net/workload: media
