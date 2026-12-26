@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: goldenrod-terrarium-ssd
+spec:
+  capacity:
+    storage: 2Gi
+  accessModes: [ReadWriteOnce]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  claimRef:
+    namespace: helix
+    name: terrarium-ssd
+  local:
+    path: /mnt/Data/apps/terrarium
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values: [goldenrod]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: terrarium-ssd
+  namespace: helix
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: ""
+  volumeName: goldenrod-terrarium-ssd
+  resources:
+    requests:
+      storage: 2Gi

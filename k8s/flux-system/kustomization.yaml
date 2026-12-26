@@ -33,6 +33,9 @@ resources:
   - skytrace.yaml
   - tailscale-private-ingress.yaml
   - tailscale.yaml
+  - read-observer.yaml
+  - terrarium-daemon.yaml
+  - terrarium.yaml
   - traefik.yaml
   - uptime-kuma.yaml
   - watsup.yaml

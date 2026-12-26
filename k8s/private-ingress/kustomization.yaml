@@ -17,3 +17,4 @@ resources:
   - skytrace.yaml
   - sonarr.yaml
   - tautulli.yaml
+  - terrarium.yaml

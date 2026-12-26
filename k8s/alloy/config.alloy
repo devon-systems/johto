@@ -64,6 +64,16 @@ prometheus.scrape "kube_state_metrics" {
   forward_to = [prometheus.remote_write.johto.receiver]
 }
 
+prometheus.scrape "terrarium" {
+  targets = [
+    {__address__ = "read-observer.helix.svc:8080", component = "read-observer"},
+    {__address__ = "unified-terrarium-metrics.helix.svc:9090", daemon = "trifolium"},
+  ]
+  job_name = "terrarium"
+  scrape_interval = "30s"
+  forward_to = [prometheus.remote_write.johto.receiver]
+}
+
 discovery.kubernetes "postgres" {
   role = "pod"
   namespaces {

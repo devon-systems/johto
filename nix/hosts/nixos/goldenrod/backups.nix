@@ -169,6 +169,12 @@ _: {
         paths = ["/mnt/Data/apps/tautulli"];
         pruneOpts = rebuildableRetention;
       };
+
+      terrarium = appBackup {
+        name = "terrarium";
+        paths = ["/mnt/Data/apps/terrarium"];
+        pruneOpts = rebuildableRetention;
+      };
     };
 
     systemd.services = lib.mapAttrs' (name: _:
