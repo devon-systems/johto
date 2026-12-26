@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.goldenrod = {
+  flake.nixosModules.goldenrod = {pkgs, ...}: {
     fileSystems = {
       "/mnt/Data" = {
         device = "/dev/disk/by-id/ata-CT4000BX500SSD1_2447E9959972";
@@ -27,7 +27,21 @@ _: {
       "d /mnt/Data/apps/tautulli 0700 1000 100 - -"
       "z /mnt/Data/apps/tautulli/config.ini 0600 1000 100 - -"
       "z /mnt/Data/apps/tautulli/tautulli.db 0600 1000 100 - -"
+      "d /mnt/Data/apps/terrarium 0750 10001 10001 - -"
       "d /mnt/Data/apps/jellyfin 0755 root root - -"
+      # Disable btrfs CoW on database and VM image directories to avoid WAL/random-write fragmentation.
+      "h /mnt/Data/apps/albyhub/albyhub - - - - +C"
+      "h /mnt/Data/apps/audiobookshelf/config - - - - +C"
+      "h /mnt/Data/apps/calibre-web/config - - - - +C"
+      "h /mnt/Data/apps/forgejo/gitea - - - - +C"
+      "h /mnt/Data/apps/jellyfin/data - - - - +C"
+      "h /mnt/Data/apps/paperless/data - - - - +C"
+      "h /mnt/Data/apps/plex/Library/Application\\x20Support/Plex\\x20Media\\x20Server/Plug-in\\x20Support/Databases - - - - +C"
+      "h /mnt/Data/apps/seerr/db - - - - +C"
+      "h /mnt/Data/apps/tautulli - - - - +C"
+      "h /mnt/Data/apps/terrarium - - - - +C"
+      "h /mnt/Data/microvms - - - - +C"
+      "h /mnt/Data/vms - - - - +C"
       "d /mnt/Data/cache 0755 root root - -"
       "d /mnt/Data/cache/jellyfin 0755 root root - -"
       "d /mnt/Data/cache/plex 0755 1000 1000 - -"
@@ -41,5 +55,22 @@ _: {
       "z /mnt/Media/Movies 2775 - 100 - -"
       "z /mnt/Media/Music 2775 - 100 - -"
     ];
+
+    # systemd-tmpfiles refuses to traverse aly-owned /mnt/Data/apps/immich into
+    # root/postgres-owned subdirectories, so set nodatacow on Immich's PGDATA here.
+    systemd.services.immich-postgres-nodatacow = {
+      description = "Disable btrfs CoW on Immich PostgreSQL data directories";
+      wantedBy = ["multi-user.target"];
+      after = ["local-fs.target"];
+      unitConfig = {
+        RequiresMountsFor = ["/mnt/Data"];
+        ConditionPathExists = "/mnt/Data/apps/immich/postgres-johto/pgdata";
+      };
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        ExecStart = "${pkgs.e2fsprogs}/bin/chattr +C /mnt/Data/apps/immich/postgres-johto /mnt/Data/apps/immich/postgres-johto/pgdata /mnt/Data/apps/immich/postgres-johto/pgdata/pg_wal";
+      };
+    };
   };
 }

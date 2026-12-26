@@ -78,6 +78,7 @@
     systemd.tmpfiles.rules = [
       "d ${dataDirectory}/garage 0750 garage garage - -"
       "d ${dataDirectory}/garage/meta 0700 garage garage - -"
+      "h ${dataDirectory}/garage/meta - - - - +C"
       "d ${dataDirectory}/garage/data 0700 garage garage - -"
     ];
 
