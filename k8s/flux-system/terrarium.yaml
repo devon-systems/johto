@@ -6,7 +6,6 @@ metadata:
 spec:
   dependsOn:
     - name: namespaces
-    - name: read-observer
     - name: terrarium-daemon
   interval: 10m
   retryInterval: 1m

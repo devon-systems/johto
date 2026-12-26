@@ -26,7 +26,6 @@ spec:
       retries: 3
       strategy: rollback
   values:
-    readObserverURL: http://read-observer.helix.svc:8080
     analytics:
       enabled: true
     metrics:
@@ -299,7 +298,7 @@ spec:
           # https://bsky.app/profile/vio.northsky.social/post/3n53cio52gs2k
           - at://did:plc:4b4drrs5boap5oieqlvaetzs/app.bsky.feed.post/3n53cio52gs2k
     image:
-      tag: sha-d6b3d44a466707cde72f088d7a61c4b95a1d7aaa@sha256:d1ef4f1cc75031bfc4d6c2645a59cfa10e8421517e7a9165349ee45eb5f95bcc
+      tag: sha-66f24284017f6cc07eb428bfbdfd92732d7d80bc@sha256:6055f2d9604dda5debdc3a99c820a79acb833bf2b666c3973189f7d542797d9b
       pullPolicy: IfNotPresent
     persistence:
       existingClaim: terrarium-ssd
