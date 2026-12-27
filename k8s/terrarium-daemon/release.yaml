@@ -36,6 +36,8 @@ spec:
     # aly.gg
     identifier: did:plc:zntngpowgd6rorjt3haywj36
     existingSecret: helix
+    # Unified moderation list (adopted from Gentle Willow) fed by all backend clusters and post lists.
+    outputList: at://did:plc:zntngpowgd6rorjt3haywj36/app.bsky.graph.list/255rssuvqxgdi
     threshold: 3
     clusters:
       valerie:
@@ -298,7 +300,7 @@ spec:
           # https://bsky.app/profile/vio.northsky.social/post/3n53cio52gs2k
           - at://did:plc:4b4drrs5boap5oieqlvaetzs/app.bsky.feed.post/3n53cio52gs2k
     image:
-      tag: sha-66f24284017f6cc07eb428bfbdfd92732d7d80bc@sha256:6055f2d9604dda5debdc3a99c820a79acb833bf2b666c3973189f7d542797d9b
+      tag: sha-3a076993486f18b218cacd5626d2cc7bf59522b5@sha256:a652fbbe26c96668027725bdffeabc51232947c2c603909f075c21c3a466a755
       pullPolicy: IfNotPresent
     persistence:
       existingClaim: terrarium-ssd

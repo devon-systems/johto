@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/alyraffauf/terrarium/terrarium
-  tag: latest@sha256:6055f2d9604dda5debdc3a99c820a79acb833bf2b666c3973189f7d542797d9b
+  tag: latest@sha256:a652fbbe26c96668027725bdffeabc51232947c2c603909f075c21c3a466a755
   pullPolicy: Always
 identifier: ""
 existingSecret: ""
@@ -12,6 +12,7 @@ slingshot: https://slingshot.aly.town
 jetstream: wss://jetstream.waow.tech
 
 # Any combination of Capensis PDSes, Helix accounts, Trifolium clusters, and Cordata posts.
+outputList: ""
 pds: []
 pdsLists: []
 helixAccounts: []
