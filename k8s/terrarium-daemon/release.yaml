@@ -301,6 +301,8 @@ spec:
           - at://did:plc:4b4drrs5boap5oieqlvaetzs/app.bsky.feed.post/3n53cio52gs2k
           # https://bsky.app/profile/adriquelle.bsky.social/post/3n5kpvxndvc2j
           - at://did:plc:zu2l7ssnqhqzho6ymjg6cosf/app.bsky.feed.post/3n5kpvxndvc2j
+          # https://bsky.app/profile/bluemousepoyochan.bsky.social/post/3n5htp55zzk22
+          - at://did:plc:qohgiyoqnsgutdlhqdwekfz5/app.bsky.feed.post/3n5htp55zzk22
     image:
       tag: sha-3a076993486f18b218cacd5626d2cc7bf59522b5@sha256:a652fbbe26c96668027725bdffeabc51232947c2c603909f075c21c3a466a755
       pullPolicy: IfNotPresent
