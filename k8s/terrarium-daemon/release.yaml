@@ -36,8 +36,10 @@ spec:
     # aly.gg
     identifier: did:plc:zntngpowgd6rorjt3haywj36
     existingSecret: helix
-    # Unified moderation list (adopted from Gentle Willow) fed by all backend clusters and post lists.
+    # Unified moderation list (adopted from Gentle Willow) fed by all backend clusters, PDSes, and post lists.
     outputList: at://did:plc:zntngpowgd6rorjt3haywj36/app.bsky.graph.list/255rssuvqxgdi
+    pds:
+      - https://northsky.social
     threshold: 3
     clusters:
       valerie:
