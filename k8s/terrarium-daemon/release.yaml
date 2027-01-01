@@ -180,6 +180,11 @@ spec:
           - did:plc:3hjgyqh3idhpn73eateszzwr
           # 0xafaebabe.gay
           - did:plc:huexbk2jkvhqj4vobivtqn3i
+      moreandagain:
+        threshold: 1
+        accounts:
+          # moreandagain.me
+          - did:plc:tne4x6uotoief6t5cildh75l
     accounts:
       # sippycuppsycho.northsky.social
       - did:plc:5eqjgczhbxjy4ct3z7xhj46p
