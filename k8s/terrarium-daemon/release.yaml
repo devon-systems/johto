@@ -321,6 +321,14 @@ spec:
           - at://did:plc:qohgiyoqnsgutdlhqdwekfz5/app.bsky.feed.post/3n5htp55zzk22
           # https://bsky.app/profile/coachfinstock.bsky.social/post/3n5xcr2wk6s23
           - at://did:plc:izxpomdyri45gzhppiiyattq/app.bsky.feed.post/3n5xcr2wk6s23
+          # https://bsky.app/profile/catbus.phd/post/3n5xcov3jok2a
+          - at://did:plc:64mdicpo7sq4k5bx2z3m2jo6/app.bsky.feed.post/3n5xcov3jok2a
+          # https://bsky.app/profile/sleepysmiles42.bsky.social/post/3n5wswfpaic2h
+          - at://did:plc:ogbgtphoxnmpax6lvylu6m2t/app.bsky.feed.post/3n5wswfpaic2h
+          # https://bsky.app/profile/supremenothing.myatproto.social/post/3n5wylgea6c2s
+          - at://did:plc:6xvzy6qahkukrabjaf2eezq7/app.bsky.feed.post/3n5wylgea6c2s
+          # https://bsky.app/profile/nerdjpg.com/post/3n5wxkaoou22c
+          - at://did:plc:njwcnt4qsdno2lhebdq34m2o/app.bsky.feed.post/3n5wxkaoou22c
     image:
       tag: sha-3a076993486f18b218cacd5626d2cc7bf59522b5@sha256:a652fbbe26c96668027725bdffeabc51232947c2c603909f075c21c3a466a755
       pullPolicy: IfNotPresent
