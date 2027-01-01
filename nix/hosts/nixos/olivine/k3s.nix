@@ -20,6 +20,8 @@ _: {
           "nodefs.available" = "5%";
           "imagefs.available" = "5%";
         };
+        imageGCHighThresholdPercent = 65;
+        imageGCLowThresholdPercent = 50;
       };
 
       extraFlags = [
