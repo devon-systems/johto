@@ -185,6 +185,11 @@ spec:
         accounts:
           # moreandagain.me
           - did:plc:tne4x6uotoief6t5cildh75l
+      uggcaveman:
+        threshold: 1
+        accounts:
+          # uggcaveman.bsky.social
+          - did:plc:thbdpgzbhoxrszwmup3jcz4i
     accounts:
       # sippycuppsycho.northsky.social
       - did:plc:5eqjgczhbxjy4ct3z7xhj46p
