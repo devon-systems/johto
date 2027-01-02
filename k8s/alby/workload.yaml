@@ -4,7 +4,10 @@ metadata:
   name: albyhub
   namespace: alby
 spec:
-  replicas: 1
+  # Halted 2027-01-02: Alby reported a security incident and asked
+  # self-hosted hubs to stay down until a patch removes the NWC
+  # connection secret. Restore only after that patch lands.
+  replicas: 0
   strategy:
     type: Recreate
   selector:
